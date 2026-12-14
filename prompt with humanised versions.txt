@@ -1,0 +1,939 @@
+Okay I have humanised this paper 6 time. So check all the 8 humanised version of the papers and then you can just pick the most suitable draft from all the 8 humanised drafts as baseline and keeping the baseline draft fixed. And you can choose 5 to 6 paragraphs from other draft meaning for example if choose draft 4 as baseline and make it fixed and thinks abstract paragraph is not proper or suitable of draft 4 so you can pick the abstract paragraph from any other draft. And this type of replacement you can do only 5 to 6 times per paragraph meaning only 5 or 6 paragraph exchange is allowed and the baseline draft is fixed. So choose the baseline draft wisely and carefully and also do the replacement or swaps of paragraph wisely. And I have correctly formatted and structured the shortened paper so far. So don't change the structure formatting or layout of the paper just pick proper draft as baseline then do some paragraph swaps and then change the whole change the whole content of the paper with this freshly humanised prepared one and then give me the final research paper word file.
+
+
+
+Humanised Version 1:
+
+Dermoscopic characteristics might not be appreciated in pigmented skin lesions because of the presence of noise and acquisition artefacts. In this paper we present the comparison of five different implementations employed to restore images corrupted by luminance noise under controlled conditions and investigate their correlation with the objective of image fidelity reconstruction, with the classification between melting and non-melting skin areas, and with the approximate localization. We include 44,706 retained images from the ISIC 2017, ISIC 2018 Task 3 and ISIC 2020 dataset, leaving out 435 exact duplicates from 45,141 candidate records. The resolution of images was reduced to $224$ by $224$ sample points, and the CIELAB $L^{*}$ channel was corrupted with Gaussian noise, speckle noise and salt & pepper noise at three different levels. The MSE (Mean Square Error), PSNR (Peak Signal-to-noise Ratio), and SSIM (Structural Similarity Index) were used to evaluate the performance of the Gaussian, Median, Bilateral means, NLM (Non-Local means) and one-level Haar DWT techniques along with BayesShrink and CLAHE. The consolidated model matrix contains three CNN architectures, seven training distributions and three training seeds (63 fits). All images were filtered using NLM, Gaussian filtering at medium and high Gaussian noise, and Median filtering at all salt and pepper ratios. For Gaussian and speckle corruption, restoration recovered on average 63.9-77.8% of AUROC loss, and for salt-and-pepper corruption, it recovered on average 87.2-88.8% of AUROC loss, but still lower than the loss at clean inputs. Noise miXture training gained all 54 matched medium and high intensity unmitigated-noise AUROCs (mean AUROC gain 0.0544). Grad-CAM analysis was applied to 100 images with masks that were part of the ISIC 2017 dataset; PH2 was evaluated on 200 images based on locked ISIC-derived thresholds. Results do not represent clinical benefit, but do support condition-aware restoration and distinct judgments of fidelity, classification, localization and runtime.
+
+
+
+
+
+
+
+
+
+Dermoscopy can offer more magnified visual information to the clinician, such as pigment networks, pigment globules, streaks, vascular patterns and the outline and boundaries of a pigmented lesion. Progress in lesion analysis and classification of melanoma has been stimulated by public ISIC collections [1–5]. But relating to image quality and data provenance are still important: dermoscopic images might have random vessel confinement noise and/or general lack of illumination; might have hair in the field of view, or dark corners, or markings made by a ruler; might have gel bubbles, or other acquisition artifacts. Such perturbations can make structures in the lesions hard to see or add features into the lesion that a classifier might use as a cue [6-9]. But evaluation may also be affected if there are duplicate and related images that were not taken into account in its lineage [5].
+Denoising is not a mere clean-up expense. Different assumptions about the structure of the image and the corruption in the image were made by Gaussian smoothing [11, 32, 37, 38], median replacement [12] and bilateral filtering [11, 32, 37, 38] and by non-local patch averaging [15] or by wavelet thresholding [11, 32, 37, 38]. A filter can smooth out the variation in the intensity of a given area of the image and it will also diminish the sharpness of the image's edges or the texture of fine lesions. The results of reconstruction can never be used as the basis for determining if the image is useful for classification purposes. In this study, restoration fidelity is assessed along with CNN discrimination and limited Grad-CAM overlap, instead of using any one endpoint as clinical endpoints [19, 20, 33].
+Five restoration implementations are specified under test with three set of synthesized luminance-noise families and three intensities, with the two goals of determining the behavior of the implementations under these conditions and establishing the relationship between their output and melanoma-to-non-melanoma classification and approximate localization. The contribution is an empirical comparison of several conditions and the other indicators given three CNN architectures, seven training distributions and one separate PH2 evaluation. It's not a bit of denoising comparison to the first dermoscopic or a new algorithm introduction.
+
+2. RELATED WORK AND RESEARCH GAP
+Comparative denoising of dermoscopic images has been already investigated. Göçeri compared 23 methods for the corruption of the noise originating from down to both the Gaussian and speckle corruption and found that the performance of methods was dependent on methods and noise corruption [25]. Some other works have been related to the classification and restoration problem; Pewton and Yap studied Dark Corner Artifact Removing (DCA) [6] and Classifier Activations (CA); Bansal and Sundaramurthy jointly discussed the restoration of hair and noise along with the CNN classification [7]; Hammouda et al. introduced a learned U-Net pipeline for the restoration of hair and artifacts [8]. The works provide insights into different kinds of corruption mechanisms and implementations and are both significant and relevant to the field. They are not direct comparators, as datasets, reference construction, noise settings and endpoints vary.
+Recent research also extends the problem beyond the traditional denoising problem. To this end, DermArtifactDB image-level annotations are available for seven major dermoscopic artifact categories for public dermoscopic repositories [9] while Gong et al. test artifact-aware segmentation on a given, fixed corruption protocol [35]. These resources have been designed to map onto structured acquisition artifacts instead of on the matching synthetic luminance perturbations used here. At a more general level, this is because objective assessment of medical-image quality might not necessarily indicate a clinically meaningful change [33] or classification of skin lesions might be affected by the boundaries that are used to define the image, the lesion and the patient [34]. Transparent reporting of data, partitions, model building and external testing [28,29] are emphasized in CLAIM guidance.
+However, the research gap is not the fact that there are no papers on denoising in dermoscopy techniques. The need for a clearly delimited comparison of defined conventional filters over various noise intensity levels from different synthetic noise families, coupled with a clearly defined relationship between the level of restoration and the classification downstream, training-distribution behavior, and limited spatial endpoint. The present study meets this combination and preserves the synthetic noise versus the real acquisition artefacts distinction. The selected CNN-based evaluation system is given added context by a broader research for the classification of skin lesion in known research [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets.3.1 Study design and datasets.
+This is a retrospective computational experiment with synthetic corruption of each image that is eligible for restoration, where each image is preprocessed, corrupted in a deterministic way, restored by each filter, and then compared to its clean reference image (its paired image in the dataset). The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. The ISIC 2018 Task 3 is derived from the HAM10000 lineage and therefore not considered as an independent HAM10000 Task [3,4]. Both Clothing and Headwear are to be evaluated separately and ex dish of any Improvisation (PH2).
+
+
+
+
+
+
+
+The binary target is melanoma (positive) vs. non-melanoma (negative). ISIC 2018 task 3 assigns a mapping to positive for the MEL category, and to negative for its other six diagnoses; this negative class is not homogeneously benign as malignant / premalignant diagnoses also fall into this classification. In the PH2, melanoma is placed in positive and common or atypical in negative [4,21]. Nonspecific use of the word non-melanoma is therefore used throughout.
+45,141 candidate records were contributed by the three ISIC sources. A total of 435 records were removed as a result of exact identity checking (using the SHA-256 hash), leaving 44,706. Another 3,708 perceptual-hash candidate pairs were simply not deleted – only allocated for leakage-control grouping. The recorded 10,093 grouping components represent source-available metadata of patients or lesions in a source file, plus links to other images of similar content, and are not an actual 10,093 number of confirmed independent patients.
+The allocation was set at 70:15:15, but the actual allocation was significantly different. The images for the internal-test split (58.68%) were given by ISIC 2020, the split consisted of 34.15% training images, 7.17% validation images. Pooled results are therefore used in conjunction with source counts to interpret the results and clean-input source-stratified metrics to clean mathematically. The grouping definitions recorded are not considered the “same” partition, at the patient level.
+3.3 Preprocessing and synthetic noise
+Images were converted to RGB, resized, aspect ratio was preserved and the image was "letterboxed" by adding reflection padding to the edges to ensure a 224 × 224 size. Padding was not included in image quality computations because of a valid-pixel mask. Images were first converted to CIELAB and then noise and restoration was performed on the L* value leaving a* and b* unchanged. Error correction seeds were extracted from image identity and condition identifiers for making paired comparisons of matched noisy inputs.
+
+
+
+
+
+
+
+Gaussian noise is an additive noise, speckle noise is a signal dependent noise and the salt and pepper noise causes a fraction of the controlled pixels to have minimum or maximum intensity with a random choice. Such controlled processes do not re-create every dermatoscopic artifact, channel-correlated RGB noise/device-dependent illumination.
+
+
+
+
+
+
+For validation images, up to 32 Balanced cases were chosen and mean SSIM was maximised across three-severities in each family of noises. Only one set of parameters was selected per noise family/filter. The number of candidates was only one for the DWT-CLAHE arm and therefore not the same for all methods. DWT-CLAHE is not a denoising filter by itself, but rather a joint denoising and contrast enhancement.
+After performing the MSE, PSNR and SSIM calculations in the valid image regions with paired clean L* image references [11] were performed. Smaller MSE or bigger PSNR/SSIM show higher similarity with respect to the adopted synthetic-noise model. These represent recursive actions, not a measure of the diagnostic accuracy. Lesion-region measures were available only for the subset of images that were provided with masks, which included all images in the ISIC 2017.
+How to train CNN network weighting and evaluate it 3.5 CNN training and evaluation
+The models adopted for classification were ImageNet-pretrained EfficientNet-B0 [16], DenseNet-121 [17] and ResNet-50 [18]. The cleaned version and noisy_mixture and the five filter-specific restored versions were tested. They were each crossed with three seeds (42, 123 and 2026) resulting in 63 model fit records in the consolidated analysis. Hopefully the parameters are intuitive, they are: Weighted BCEWithLogitsLoss and Adam: backbone_type 10⁻⁵, head_type 10⁻⁴, batch_size 32, max_epoch_distinct 25, early_stopping AUROC 5.
+Following the same practice used in all other papers, models were tested on clean, noisy and restored internal-test sets for a set of outputs using AUROC, AUPRC, sensitivity, specificity, F1, BAC, MCC and Brier score. The thresholds were chosen in ISIC validation data with Youden's J and were kept for internal and PH2 testing. Grad-CAM was only applied to seed-42 models (which were trained with clean images) alongside three different architectures and 100 held-out mask-annotated images from the ISIC 2017 dataset [19,20]. A total of 200 images (80 common melanomas, 80 atypical melanomas, and 40 true melanomas) were placed in PH2 which was not used for training or threshold tuning [21].
+This was the primary inferential endpoint, SSIM. Nine Friedman tests, 45 paired restored/noisy Wilcoxon tests and 90 paired filter/filter tests were recorded, all with Holm adjustment inside the family of each comparison/condition. Forty five 95% mean-SSIM intervals were calculated using 2000 group-cluster bootstrap replicates. These are not intervals for the patient themselves, but are operational (group) intervals, depending on the source used to define group. Classification, Grad-CAM and PH2 (non-excepting referred to a specific interval) contrasts are descriptive.
+4. RESULTS
+4.2 Odour and ecological impact
+The non-handwritten-only cohort, referred to as the internal-test cohort, consisted of 26,233 images (2.07% melanoma positive). ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. Ironically, the 3,708 sets of candidate pairs that were close but not duplicates were used to group them together, rather than identified as the same.
+There was a leading restoration method based on the kind of corruption and severity of it. Under low Gaussian and low speckle noise the highest SSIM value was obtained with NLM, Gaussian filtering under medium and high Gaussian and speckle noise and Median filtering under all salt-and-pepper noise. The primary approach was the same in the source-stratified IQM summations in all editions.
+
+
+
+
+
+
+
+In the case of salt-and-pepper corruption, the median filtering still had very high SSIM values (0.9294–0.9226). The Gaussian conditions and speckle conditions exhibited greater decreases as the intensity increased. Noting that the performance was not perfect as in the case of high salt and pepper noise, in which case the mean SSIM of DWT-CLAHE was 0.8515, compared to the noisy case SSIM of 0.8700, the results of which condition were worse than the noisy cases were not satisfactory. Results of all nine Friedman tests have reached significance (all). After within-condition Holm correction, all 45 restored-versus-noisy comparisons were detectable. Not all restorations resulted in an improvement in SSIM.
+4.2 Downstream classification and source composition
+The average (mean) clean-input AUROC over the nine clean-trained architecture/seed fits was 0.8942. The AUROC was lowered in all of the tested noise conditions. The best (highest SSIM) restoration was equal to or best (highest mean AUROC) among the restored inputs in all nine conditions. In the presence of Gaussian noise, salt-and-pepper noise, and with clean input, the restored AUROC loss ranged from 63.9% to 77.8% and 87.2% to 88.8% respectively, but did not restore the baseline (clean-input) AUROC loss.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). The sensitivity and precision were 0.7996 and 0.1000, respectively, at the threshold that was selected for this validation. The latter given a 2,07% prevalence rate on pooled tests would only miss 97,93% of melanoma cases, while the classifier that is always negative has no bias. Furthermore, accuracy must be read in conjunction with sensitivity, precision and prevalence.
+
+
+
+
+
+
+
+The results of noisy-mixture training showed an overall gain of +0.0544 (range +0.0313 to +0.0862) across all of the 54 matching pairs of the medium-intensity and high-intensity unmitigated noisy inputs. It was 0.0032 lower in a mean way than clean-trained models in 405 comparisons. I found moderate and small positive mean differences in filter-specific mixtures on both matched medium and high intensity restored inputs. The mean AUROC difference was 0.0066 with clean inputs and −0.0427 with dirty inputs.The mean AUROC difference for the six mixture distributions was 0.0066 with clean inputs and −0.0427 with dirty inputs. Comparisons are descriptive, paired classification tests and complete difference intervals are not recorded.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). This ordering is only descriptive, and it does not imply statistical superiority: only three seeds were evaluated.
+4.4 Approximate Grad-CAM localization
+For the Grad-CAM analysis, clean-trained models with seed-42 seeds and 100 held-out images from the ISIC 2017 with mask annotations were used. In the case of high Gaussian corruption, mean IoU went down from 0.4583 for the clean input to 0.3042 for the corrupt image and then to 0.3975 after applying Gaussian restoration. Similar gains have been seen in the case of high speckle and salt-and-pepper corruption. These results are quantitative measures of approximate saliency-mask overlap, rather than causal, or clinically faithful, reasoning.
+
+
+
+
+
+Among 200 different images in PH2, there were 80 common nevi, 80 atypical nevi and 40 melanomas (prevalence 20%). Locked ISIC derived thresholds were used to test ISIC-trained models which were not trained on PH2. There was no filter selection, tuning the thresholds. The mean clean-input PH2 AUROC for yields of nine clean-trained architecture/seed fits was 0.8450 (SD 0.0138) and 0.8942 for pooled ISIC. AUPRC was 0.6221 (SD 0.0197) for PH2 and ISIC AUPRC was not directly comparable due to the differences in positive-class prevalence (20% versus 2.07%). In a total of 2,385 matched model-condition pairs, the mean value of the PH2 AUROC figures were 0.0486 lower. No PH2 - confidence interval or formal paired test recorded - results directional.
+Across 45 restored filter-condition means, SSIM and mean AUROC were seen to be positively associated to both Pearson and Spearman correlation (r = 0.848; ρ = 0.899). They are only condition-level aggregates — not observations independent of the image or the patient — and so the correlation is not causative.
+
+
+
+
+
+
+
+
+For the case of an example image for which NLM performed well, Gaussian filtering time was 0.00014 s whereas NLM was 0.03651 s. Therefore, the amount of throughput savings may be significant, depending on the particular run-time value and the implementation and environment.
+5. DISCUSSION
+Corruption mechanism and intensity should be taken into consideration when one is deciding on which filters to include. It is found that applying median filtering under impulsive (salt and pepper) noise yielded good results; using NLM under low Gaussian and Speckle noise yielded very good results; and Gaussian smoothing under higher intensity Gaussian noise and speckle corruption yielded even better results. The ranking is based on the testings of the respective implementations and parameter sets. The DWT-CLAHE counterexample demonstrates that restoration is not always better, nor is it a comparison of the restored image with the assumed noiseless version, but instead must be compared with the baseline noisy image.
+In all nine settings which were tested, the highest-SSIM restoration yielded the highest mean AUROC of the restored inputs, but there were no restorations that reached the clean-input level. This relationship between aggregate SSIM and AUROC is not based on causality considerations. One distinction that can be inferred from the similarity map and grad-CAM overlap is that the endpoints of whole-image fidelity, lesion-region similarity and spatial activation should be treated separately at a filter-level level and cannot be reduced to a single fidelity score of the filter.
+Moderate and severe corrupted inputs and the absence of Mitigation in inference were the conditions that were most beneficial for noisy-mixture training. The benefit it has over restored inputs was essentially lost over clean inputs, and the descriptive trade-off was small over clean inputs. Consequently, the joint consideration of training and pre-processing for inference should be used. The validation selected Youden threshold is not a clinical recommendation but an experimental operating point as precision and AUPRC varies based on prevalence [26,27].
+A separate external assessment is provided with PH2; however, it is a small size (200 images) and lacks prevalence and/or uncertainty intervals, restricting its generalisation inferences. The actual source imbalance, diversity in grouping of operations, synthetic L*-only corruption, uneven filter-tuning grid, limited subset of Grad-CAM, and lack of clinical testing further constrained the evidence. The study is complementary with the previous dermoscopy denoising and artifact studies [6–9,25,35] and should not be used to replace the evaluation of clinical workflows or the real acquisition artifacts.
+The study also had some limitations, and some future work is recommended.
+Five restorations were compared in this study in the three synthetic luminance-noise families and correlated to the image fidelity and to the approximate localization and processing cost in relation with the melanoma classification. For the salt-and-pepper noise, the NLM method is performed under low, medium and high level of Gaussian and speckle noise, whereas the Gaussian filter is performed under medium and high level of Gaussian noise and speckle noise under all levels and finally, under all salt-and-pepper levels, the Median filtering method is applied to the image. Restoration was able to partially overcome classification loss, and noisy-mixture training was able to enhance matched medium/high unmitigated-noise classifications. The evidence is in favor of restoration based on the condition, rather than for a blanket filter or benefit in the clinic.
+There are limitations such as source composition and realised partition, source specific grouping units, synthetic L* corruption, unequal tuning breadth, training with three seeds, the use of 100-image subset called Grad-CAM, the 200-image learning cohort PH2, and the incomplete classification inference. Some suggestions for future research are the following: to validate real artifacts with expert reviewed pixel masks, to increase the available uncertainty analysis (paired uncertainty analysis), to perform sanity checks on saliency (saliency sanity checks), to study on larger external cohorts comparisons the calibration and decision utility, and to study larger external cohorts.
+
+Humanised Version 2:
+
+Dermoscopic structures and automated skin-lesion analysis may be masked by noise and/or acquisition artefacts. This work quantifies the relationship between reconstruction fidelity, melanoma versus non-melanoma classification, approximate localization and the five tested restoration implementations in the context of controlled luminance corruption. After removing 435 exact duplicates in the 45,141 candidate records, there are 44,706 retained images within the curated internal cohort that belong to the ISIC 2017, ISIC 2018 Task 3 and ISIC 2020 data sets. The images were letterboxed into 224 × 224 pixels and Gaussian, speckle and salt-and-pepper noise were added to the CIELAB L* channel at three levels. MSE, PSNR and SSIM were used to evaluate the effectiveness of Gaussian, median, bilateral means, non-l_oc_stock means and one-level Haar DWT (H этиre) with BayesShrink and CLAHE. The “consolidated” model matrix has 3 CNN architectures, 7 training distributions, and 3 seeds (63 fits). NLM was led under low Gaussian and speckle noise, Gaussian filtering under medium and high Gaussian and speckle noise, and Median filtering at all salt-and-pepper levels. These results demonstrated a 63.9–77.8% recovery of AUROC loss for Gaussian corruption and 87.2–88.8% for salt-and-pepper corruption, which is still short of the clean-input benchmark. For all 54 matched medium- and high-intensity unmitigated-noise comparisons, the noisy-mixture training achieved higher AUROC gains (mean gain of AUROC 0.0544). For comparison, grad-CAM analysis was performed on a set of 100 mask-annotated ISIC 2017 images, and PH2 evaluated on 200 separate images with locked ISIC-derived thresholds. The results support condition-aware restoration and separate evaluation of fidelity, classification, localization and runtime of recovery architecture, not clinical benefit.
+
+
+
+
+
+
+
+
+
+Dermoscopy allows a magnified visual information about pigmented lesions including pigment networks, globules, streaks, vascular patterns, and lesion borders. These public collections have provided advances in lesion analysis and classification of melanoma [1–5]. But image quality and provenance of dataset are important: dermoscopic images can also be subject to random noise, uneven illumination, presence of hair, dark corners, presence of a ruler, acquisition artifacts such as gel bubbles. This can make it difficult to access the structure of lesions, or lead to the creation of extraneous information that the discriminator could use [6–9]. Duplicated and related images can also impact the outcome, if the lineage is not taken into account [5].
+Denoising is not a neutral purification of the environment. The Gaussian smoothing, median replacement, bilateral filtering, non-local patch averaging and wavelet thresholding are different methods that assume different structures and degrees of corruption in these images [11–15,32,37,38]. A filter may also smooth the edges or fine scale texture of a lesion while decreasing the difference between the pixels. Therefore, reconstruction metrics do not yet allow for the determination of usefulness for classification. This study compares the fidelity of restoration with CNN discrimination or restrictive Grad-CAM overlap, but does not regard them as clinical statues [19,20,33].
+The goal is to identify the behaviour of selected five restorations for three synthetic luminance-noise families, three intensity levels, and investigate the correlation between restoration output and melanoma versus non-melanoma classification and approximate localization. The contribution is an empirical comparison that links the three CNN architectures, three training distributions and a further evaluation based on PSNR, MSE and SSIM with respect to the condition. It is not an algorithmic innovation from the first denoising comparison or an aggregator of denoising algorithms.It is not an algorithmic innovation from the denoising aggregation or the first denoising comparison.
+
+2. RELATED WORK AND RESEARCH GAP
+A comparative denoising of dermoscopic images has already been explored. Göçeri tested 23 methods because of Gaussian and speckle corruption, and indicated that they performed depending on the method and the type of noise [25]. A number of other studies have shown the relation between restoration and classification, including in [6] where Pewton and Yap looked at the case of removing the artifacts present in the dark corners, and in [7] where Bansal and Sundaramurthy combined CNN classification with hair and artifact removal, and in [8] where Hammouda et al. used a learned U-Net pipeline for hair and artifact removal. The studies are related to significant yet distinct corruption mechanisms and implementations. They are not direct comparators for numerical results, because datasets and reference construction are different, noise setting are different, and endpoints are different.
+In recent years, the problem has also been extended beyond classical denoising. DermArtifactDB offers image-level labels for seven categories of artifacts, for public dermoscopic databases [9]; Gong et al. assess artifact-aware segmentation in the presence of given corruption schemes [35]. These resources were developed for structured acquisition artifacts and not for the luminance perturbations of the matched synthesis studied here. More general, the measurement of medical-image quality may fail to capture clinically relevant changes [33] and the boundaries of image, lesion, and patient evaluation can affect classification of skin lesions [34]. Transparent reporting of data, partitions, model development and external evaluation are CLAIM guidance.
+Thus, the absence of a research gap is not limited to the studies about denoising in dermoscopy. It is a need for an explicitly outlined comparison of specific, conventional filters across various noise families and intensities, restoration quality related to a downstream categorization, training-distribution behaviour and a relatively limited spatial endpoint. The present study is directed towards the combination, yet preserving the difference between synthetic noise and real acquisition artifacts. Further skin lesion classification research is available in the wider context for the chosen CNN evaluation [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets
+In this retrospective computational experiment, each valid clean picture is interrogated for corruption, deterministically corrupts it on the basis of that response, and then reconstructed by each filter and squared with its corresponding clean photograph. The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. ISIC 2018 Task 3 belongs to HAM10000 lineage and is not considered as an independent HAM10000 task [3,4]. Separate external evaluation only applies to the PH2 qualification [21].
+
+
+
+
+
+
+
+Target is binary, melanoma (positive) versus non-melanoma (negative). The remaining 6 diagnoses are mapped to the negative class, of which some diagnoses are malignant or pre-cancerous; the MEL category is mapped to positive. In a recent study, PH2 mapped melanoma to positive and atypical and common melanomas to negative [4, 21]. Throughout, the term non-melanoma is used.
+A total of 45,141 candidate records were provided by the three ISIC sources. Exact-Identity checks with SHA-256 eliminated 435 records and resulted in 44,706 remaining. Another 3,708 perceptual-hash candidate pairs were thus not deleted automatically, but instead were linked for leakage-control grouping. These 10,093 grouping components include source-available patient or lesion metadata and image-similarity components as 10,093 source-specific operational units rather than 10,093 confirmed-statistically-independent patients.
+The target set was 70:15:15, but the achieved deforestation figure was actually quite distinct. All the images in the internal test set came from ISIC 2020, while there were 34.15% images in the training set, the remaining 58.68% images were validation images inside the pooled split. Mixed metrics are therefore interpreted along with clean-input results from source-stratified. The groupings recorded are not interpreted as a uniform patient-level grouping.
+3.3 Preprocessing and synthetic noise
+Images were converted to RGB format and resized to 224 × 224 pixels by preserving aspect-ratio and padding with reflections. Padding was not included in image-quality calculation because a valid-pixel mask was used. Images were transformed to CIELAB, noise and restoration was performed on the L* followed by the a* and b*. Corruption seeds were obtained using image identity and condition identifiers to allow a paired comparison between matched noisy inputs.
+
+
+
+
+
+
+
+Minimun or maximum intensity pixels are replaced as a controlled fraction of the number of pixels (signal replacement noise: speckle noise - signal dependent noise: Gaussian noise). These controlled process cannot recreate all real dermoscopic artifacts, channel-correlated RGB noise, or illumination dependant on the devices.
+
+
+
+
+
+
+Only validation images were used to select the parameters, with up to 32 balanced cases, and thereby maximizing mean SSIM for the three severities in each noise family. One filter set per family of filters and noises was kept. The search breadth was not equal between methods as the DWT-CLAHE arm had one configuration. DWT-CLAHE is not strictly a denoising filter but rather a combination of denoising and contrast enhancement.
+The full-reference MSE, PSNR and SSIM values were evaluated in the region of valid image pixels using paired clean L* reference images [11]. Lower MSE and higher PSNR/SSIM mean better similarity in the given synthetic-noise model. These are indicative measures for reconstruction, not direct measures of diagnostic accuracy. Lesion region-measures were not available for data collected outside of the mask annotated subset of ISIC-2017.
+3.5 CNN training and evaluation
+Classifiers employed were ImageNet-pretrained EfficientNet-B0 [16], DenseNet-121 [17] and ResNet-50 [18]. Seven training distributions were tested: clean, noisy_mixture and five filter-specific restored noisy mixtures. Three seeds (42, 123 and 2026) were crossed on each, yielding 63 consolidated records of model fit. Weighted BCEWithLogitsLoss was used together with Adam; the backbone was frozen for three epochs, with 10⁻⁵ learning rate for the backbone and 10⁻⁴ learning rate for the head, ReduceLROnPlateau regularization, 32 effective batch size, and maximum 25 epochs with validation AUROC early stopping.
+Internal-test inputs were evaluated for model performance with clean, noisy and restored data in terms of AUROC, AUPRC, sensitivity, specificity, F1, balanced accuracy, MCC and Brier score. Thresholds were established on ISIC validation data according to Youden's J for internal and PH2 testing. Grad-CAM was narrowed down to a subset of clean-trained seed-42 models [19,20] and three architectures to the 100 held-out mask-annotated images from ISIC 2017. The images in PH2 consisted of 200 images (80 common nevi, 80 atypical nevi, and 40 melanomas) but were not used for training or threshold tuning [21].
+SSIM was the primary inferential endpoint. The nine Friedman tests, 45 paired restored-versus-noisy Wilcoxon tests and 90 paired filter-versus-filter tests were recorded with Holm adjustment performed within comparison families and noise condition. Here, a total of 45 95% mean-SSIM intervals were computed from 2,000 group-cluster bootstrap replicates. These are group interval clusters/categories not individual patient intervals, since group definitions vary by source. Classification, Grad-CAM, PH2 contrasts describe except in case a specific interval is reported.
+4. RESULTS
+4.2 Maintenance performance
+There were 544 melanoma-positive images in the internal-test cohort, representing 2.07% of the total. ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. The actual number of candidate pairs identified as near duplicates was 3,708 and was used to link and group the pairs.Instead of removing those pairs as confirmed duplicates, 3,708 were used for grouping pairs.
+The actual restoration procedure was influenced by the category and severity of factors that were affecting the restoration. NLM observed the highest SSIM at low Gaussian and low speckle noise, Gaussian filtered at medium and high Gaussian, and speckle noise of all salt-and-pepper levels, Median filtered was observed to perform at all levels. Source stratified IQM (ISS) summaries were reported on the same leading method in every ISIC edition.
+
+
+
+
+
+
+
+The median filtering method showed excellent performance under salt-and-pepper disturb (SSIM = 0.9294–0.9226). Higher intensities led to greater reductions, especially for the Gaussian condition and the speckle condition. The performance level mismatch (SSIM) didn't work out in all circumstances: under conditions with low salt and pepper noise, DWT-CLAHE achieved a lower performance level (0.6715) than the noisy baseline (0.6968). In all, 45 restored versus noisy comparisons were detectable following within-condition Holm correction, and all 9 filter comparisons were found by the nine Friedman tests. Not all restorations resulted in increased SSIM when compared statistically.
+4.2 Downstream classification and source composition
+The mean clean-input AUROC values for the nine clean-trained fits in architecture/seed were 0.8942. For each of the tested conditions, AUROC was decreased by noise. Consistent with this, the best AUROC restoration result was obtained from the highest SSIM in all nine of the conditions where the target was restored. Under Gaussian noise, Speckle noise, and Salt and Peppers noise, restoration recovered between 63.9–77.8% AUROC loss and 87.2–88.8% under Salt and Peppers noise, respectively, but did not restore the clean-input baseline.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). The threshold value was chosen in a validation process with 0.7996 sensitivity and 0.1000 precision. Pooled test prevalence was only 2.07% with an always-negative classifier performance of 97.93%. Thus, accuracy is always read in the light of sensitivity, precision, and prevalence.
+
+
+
+
+
+
+
+For the 54 matched comparisons the acquisition of Additional information on medium-intensity and high-intensity unmitigated noisy input was improved in all cases by Noisy-mixture training with mean AUROC imp. +0.0544 (range +0.0313 to +0.0862). The average difference between it and clean-trained models on restored inputs was −0.0032 in 405 comparisons. Modest positive mean differences for filter-specific inputs on matched medium and high inputs on restored inputs were observed. The AUROC difference had a mean difference of −0.0066 across the 6 mixture distributions on the clean inputs. No paired classification tests or full difference intervals were recorded, these are just descriptive comparisons.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). This ranking is descriptive: only 03 seeds were assessed, therefore it does not imply statistical superiority.
+4.4 Approximate Grad-CAM localization
+To showcase its capabilities, the Grad-CAM analysis was performed on clean-trained seed-42 models with 100 held-out images that had been mask-annotated by the ISIC 2017. When corrupted by high Gaussian corruption, mean IoU reduced from 0.4583 for clean inputs to 0.3042 for corrupted inputs with Gaussian noise and rose to 0.3975 after Gaussian restoration. Similar gains were found for high speckle and salt-and-pepper corruption. These findings measure saliency-mask overlap—in an approximate rather than causal or clinically faithful manner.
+
+
+
+
+
+PH2 included 200 distinct images (20% prevalence): 80 common nevi, 80 atypical nevi and 40 melanomas. ISIC trained models were tested with "locked" ISIC thresholds with no training on PH2, no filter selection, and no tuning of the thresholds. Mean clean-input PH2 AUROC from nine clean-trained architecture/seed fits was 0.8450 (0.0138 SD) vs 0.8942 on pooled ISIC. The positive-class prevalence (20.0% versus 2.07%) indicated that PH2 AUPRC is not directly comparable with the ISIC AUPRC (0.6221 (SD 0.0197)). PH2 had a lower mean AUROC of 0.0486 across 2,385 matched model-condition pairs. Confidence intervals and formal paired tests are unavailable, results are directional.
+The 45 restored filter-condition means correlated positively with SSIM and mean AUROC (Pearson r = 0.848; Spearman ρ = 0.899). These are condition-level aggregates, not independent image or patient level observations, and the association is not causal.
+
+
+
+
+
+
+
+
+The results show that NLM needed 0.03651 s while Gaussian filtering needed only 0.00014 s in a low-Gaussian per-image example. Therefore there can be a significant throughput cost for a restoration advantage; the value of the runtime depends on the environment and implementation.
+5. DISCUSSION
+The choice of filter should depend on the mechanical practice of corruption and the degree of corruption. The median filtered image was obtained under impulse noise, the noise localization method under low Gaussian and speckle noise and Gaussian smoothing under stronger Gaussian and speckle corruption. The following rankings are only applicable to the tested implementations and parameter grids. Restoration would be compared to the noisy baseline, not presumed to be better on every image as shown by the DWT-CLAHE counterexample.
+None of the restorations reached the clean-input baseline, although the highest-SSIM restoration also yielded the highest mean AUROC across all of the nine clean-trained conditions among the restored inputs. The aggregation of SSIM-AUROC correllations is not causal. Further, the whole-image fidelity component is found in more than half of the overlapping lesions with Grad-CAM and is thus a separate factor that must not be reduced to a filter score and summarized with lesion-region similarity.
+When the input was moderately or severely corrupted, the noisy-mixture training benefited the most at inference without mitigating noisy inputs. This benefit was very small on re-yielded land uses, and a slight descriptive trade-off could be indicated on clean inputs. The joints of training and the preprocessing of inference must therefore be treated. The Youden threshold has been selected for validation, but is not a clinical recommendation, as its precision and AUPRC will vary based on the prevalence of the population. [26,27]
+The 200-image size of PH2, and the fact that it does not report the uncertainty interval coverage in cases where the coverage interval is absent, have to be taken into consideration when making generalisation statements for this product. The final confinements of the evidence were realised source imbalance, heterogeneous operational grouping, synthetic L*-only corruption, unequal filter-tuning grids, limited Grad-CAM subset and absence of clinical evaluation. The study is complementing up to date dermoscopy denoising and artefact studies [6–9,25,35] and should NOT be used in the place of a study on real-life artefacts in acquisition or clinical workflow.
+6. CONCLUSION, LIMITATIONS AND FUTURE WORK
+In this work, five restorations were assessed in three families of synthetic luminance-noise images, and relationship between image fidelity and approximation localization, processing cost and classification of melanoma was established. The first, NLM, was performed under low Gaussian and speckle corruption, the second, Gaussian filtering, under medium/high Gaussian and speckle corruption, and the third, Median filtering, under all salt-and-pepper levels. Classification losses were recovered for some degree of restoration; and improvements were observed in matched medium/high unmitigated-noise comparisons for noisy-mixture training. The evidence does not favor universal filtering or clinical benefit, rather, a condition-aware restoration and multi-endpoint evaluation is warranted.
+The degree of interpretation is constrained by source composition and realised partition, source-specific group units, synthetic L* corruption, equal tuning breadth, three training seeds, the subset of 100 images from the Grad-CAM, the cohort of 200 images from the PH2, and by insufficient classification inference. Further studies should be undertaken using real artefacts with validated expert-reviewed pixel masks, extend paired uncertainty analysis, perform saliency sanity checks, explore calibration and decision utility, and expand to external cohorts of larger size.
+
+Humanised Version 3:
+
+Dermoscopic structures and automated analysis of the skin lesion can be confused by noise and acquisition artifacts. This study examines the five implementations of the restoration method in relation to reconstruction fidelity under controlled luminance corrupting noise and the classification into melanoma and non-melanoma and approximate localization. After 435 duplicates of the retained ISIC_2017, ISIC_2018 Task 3, and ISIC_2020 images were removed from the candidate 45,141 images, the resulting curated internal cohort consists of 44,706 images. The images were scaled to 224 × 224 pixels, with the CIELAB L* channel corrupted by Gaussian, speckle, and salt-and-pepper noise at three levels. MSE, PSNR and SSIM were used to evaluate Gaussian Noise, Median Noise, Bilateral Filter, Non-Local Means (NLM) and one-level Haar DWT with BayesShrink and CLAHE. The consolidated model matrix contains three CNN architectures, seven training distributions, and three seeds, which corresponds to 63 fits. NLM led under low Gaussian and speckle noise, Gaussian filter under medium and high Gaussian and speckle noise, and Median under all S&P noise. Restoration recovered 63.9–77.8% of AUROC loss under Gaussian and speckle corruption and 87.2–88.8% under salt-and-pepper corruption, without reaching the clean-input baseline. In all 54 matched medium- and high-intensity unmitigated-noise comparisons, noisy-mixture training yielded higher mean AUROC gain (0.0544). A total of 100 images with a mask annotation were used for grad-CAM, and PH2 was evaluated independently in 200 images with locked ISIC-derived thresholds. The findings inform condition-aware restoration and separate assessment of fidelity, classification, localization and runtime without claiming clinical benefit.
+
+
+
+
+
+
+
+
+
+Dermoscopy allows for magnification of information about pigmented lesions and the presence of pigment networks, globules, streaks, vascular pattern, and lesion border. Improvements in lesion analysis and melanoma classification have been made possible through public ISIC collections [1–5]. But image quality and provenance are still essential: dermoscopic images can include random noise, uneven illumination, hair, dark corners, markings on the ruler, gel bubbles, and other artifacts of acquisition. These are disturbances may obscure the lesion structure or add non-biological cues that a classifier can make use of [6-9]. Duplicate and related images can also impact evaluation unless taken into account [5].
+Denoising is not a harmless cleaning process. The Gaussian smoothing, The Median replacement, Bilateral filtering, Non-local patch averaging, and wavelet thresholding show different presumptions about the structure of the image and corruption of it [11-15, 32, 37, 38]. A filter may help smooth pixel variation and can also help dull the edges or fine texture of lesions. Reconstruction metrics do not, therefore, define whether the restored image is actually useful for classification. In this work, it is judged based on restoration fidelity together with CNN discrimination and limited Grad-CAM overlap rather than as a clinical metric [19,20,33].
+To verify the performance of five designated restoration implementations under three synthetic luminance-noise families and three different intensity levels, and evaluate their outputs for melanoma versus non-melanoma classification and near approximation of localization. The contribution consists of a condition–resolved empirical correlation between MSE/PSNR/SSIM and three CNN architectures, seven training distributions and a dedicated PH2 evaluation. Not first comparison of denoising methods, not a new algorithm.
+
+2. RELATED WORK AND RESEARCH GAP
+The denoising of dermoscopic images was already explored through comparative measurements. Göçeri included 23 methods in his evaluation under Gaussian and speckle corruption and showed that the performance of each method was noise and method dependent [25]. The other studies relate restoration and classification: Pewton and Yap introduced a framework for dark-corner artifact removal and classifier activations [6]; Bansal and Sundaramurthy combined hair and noise removal with CNN classification [7]; Hammouda et al. presented a learned U-Net pipeline for the hair and artefact removal [8]. These studies overlap in addressing certain distinct implementations and mechanisms of corruption. Their numerical outcomes are not direct comparators because of the differences in datasets and differences in endpoint construction or noise settings.
+The last mentioned work expands the problem into a familiar space beyond denoising. Image-level annotations of seven categories of aesthetic artifacts are available for public dermoscopic repositories in DermArtifactDB [9] and Gong et al investigate artifact-aware segmentation, given fixed corruption protocols [35]. These resources cover structured acquisition artifacts and not the matched synthetic luminance perturbations studied here. In general, medical-image quality metrics are not necessarily synonymous with clinically relevant changes [33], while skin-lesion classification is dependent on boundaries [34] and subject to inter- and intra-image, inter- and intra-lesion, and intra- and inter-patient variation. Transparency in reporting of data, partitions, model development and external evaluation is a core part of CLAIM guidance [28,29].
+Thus, it has to be said that the research gap does not simply exist if it regards dermoscopy denoising studies. It is for the need of such clearly defined comparison of sets of specified conventional filters between and among synthetic noise families and intensities, and for the subsequent link of restoration quality to downstream filter classifications, training-distribution behavior, and limited spatial endpoint. The present study is directed to that combination without losing the distinction between synthetic noise and real acquisition artifacts. The CNN-based evaluation is supported by broader research related to skin lesion classification [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets
+This is a retrospective computational experiment with paired synthetic corruption: every eligible clean image is preprocessed and then, corrupted deterministically and restored from each filter, the restored image is compared with its corresponding clean one. The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. Similarly, the ISIC 2018 Task 3 is not a separate HAM10000 cohort but comes from the lineage HAM10000 [3,4]. The external assessment of PH2 is designated [21] for separate use.
+
+
+
+
+
+
+
+Melanoma (positive) versus non-melanoma (negative) is the binary target. ISIC 2018 Task 3 assigns the MEL category to positive and the rest of the 6 diagnoses to negative, but not all negative cases are benign as malignant or premalignant diagnoses are present. PH2 maps melanoma to positive, common or atypical nevi to negative [4,21]. The word non-melanoma is therefore used throughout.
+In total, 45,141 candidate records were provided by the three ISIC sources. Note that 435 records were removed using exact-identity checks through the SHA-256 hasher, resulting in 44,706 remaining records. Another 3,708 perceptual-hash candidate pairs were not automatically removed and connected instead for leakage-control grouping. The 10,093 grouping components include source-available patient or lesion metadata plus image-similarity links, rather than 10,093 confirmed independent patients.
+The actual allocation was not the same as the configured target, which was 70:15:15. Pooled split consisted of 34.15% training, 7.17% validation, and 58.68% internal test, of which 90.85% internal-test images came from ISIC 2020 data. The interpretation of pooled metrics is thus based on the source counts and source-stratified clean-input results. These recorded groupings do not constitute a consistent partition at the patient level.
+3.3 Preprocessing and synthetic noise
+Images were converted to RGB, then scaled down using aspect ratio preserving mode and padded reflectively to 224 × 224 pixels. The padding has been excluded from image-quality calculations due to a valid-pixel mask. The images were converted to the CIELAB colourspace, and noise and restoration were added to L* with a* and b* preserved. To perform paired comparisons on matched noisy inputs, corruption seeds were extracted from image identity and condition identifiers.
+
+
+
+
+
+
+
+Gaussian noise is additive, speckle noise is signal-dependent, and salt-and-pepper noise replaces a specified percentage of pixels with minimum or maximum intensity. These controlled processes do not generate all real dermoscopic artifacts, channel correlated rgb noise or device dependent illumination.
+
+
+
+
+
+
+Parameters were chosen with the aid of validation images only, sampling up to 32 balanced images across the 3 severities for each noise family in order to maximize the mean SSIM at all severity levels. One parameter set was kept per filter and per noise family. DWT-CLAHE had 1 configuration candidate, while the other methods did not have the same number. DWT-CLAHE is a denoising and contrast enhancing technique; it is not a denoising filter.
+Within valid image regions, full-reference MSE, PSNR and SSIM were computed against paired clean references of L*. Smaller MSE and larger PSNR/SSIM values mean better similarity under the assumed model for synthetic noise. These are reconstruction measures, not a direct assessment of correct diagnosis. Only for the mask-annotated subset of ISIC 2017 were lesion-region measures available.
+3.5 CNN training and evaluation
+To this end, ImageNet-pretrained EfficientNet-B0, DenseNet-121, and ResNet-50 were used for classification [16-18]. Trainings were assessed on seven training distributions, including clean, noisy_mixture and five filter-specific restored mixtures. These were all crossed with three seeds: 42, 123, and 2026, providing 63 records for model fit in the consolidated analysis. Weighted BCEWithLogitsLoss and Adam were utilized, learning rate 10−5 for backbone and 10−4 for head, effective batch size 32, caps at 25 epochs, ReduceLROnPlateau and early stopping at 5 epochs using validation AUROC.
+AUROC, AUPRC, sensitivity, specificity, F1, balanced accuracy, MCC and brier score were used to assess models with clean, noisy and restored internal-test samples. Thresholds were validated using ISIC distribution data and adopted for use in both internal and PH2 testing. The constraints of grad-CAM included clean-trained seed-42 models, three architectures, and a set of 100 images from ISIC 2017 held out and annotated with masks [19,20]. The training dataset consisted of 200 images from PH1 (100 common nevi, 110 atypical nevi, and 40 melanomas) and 681 images from PH2 (80 common nevi, 80 atypical nevi, and 40 melanomas) [21].
+The principal inferential endpoint was SSIM. Ninety Friedman, 45 paired restored-versus-noisy Wilcoxon, and 90 paired filter-versus-filter tests were recorded, all using Holm correction across each comparison family and noise condition. The ninety-fifth percent intervals were computed with 2,000 group-cluster bootstrap replicates for forty-five instances. These are not patient individual intervals, but instead they are represented as intervals of group values; group definitions vary by source. Classification, Grad-CAM and PH2 contrasts are descriptive, unless otherwise specified by an interval.
+4. RESULTS
+4.1 Cohort and restoration performance
+The internal-test cohort consisted of 26,233 images, with 544 melanoma-positive cases identified (2.07%). ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. Near duplicate candidate pairs, totaling 3,708, were grouped for the purpose of building a group but not deleted as duplicate documents.
+Corruption type and intensity determined the leading restoration method. NLM achieved the highest SSIM under low Gaussian and low speckle noise; Gaussian filtering led under medium and high Gaussian and speckle noise; Median filtering led at all salt-and-pepper levels. Every ISIC edition reported the same leading method in source-stratified IQM (individuals qualified by method) summaries.
+
+
+
+
+
+
+
+The median filtering also performed well under salt and pepper corruption, showing high SSIM (0.9294–0.9226). These reductions increased with intensity for the gaussian and speckle conditions. Not all conditions improved in DWT-CLAHE, as its SSIM under low salt-pepper noise was 0.6715, lower than the noisy baseline of 0.6968. Nine out of nine Friedman tests were significant and 45 out of 45 restored-noise comparisons were detectable after within-condition Holm corrections. Not every restoration was statistically detectable and therefore did not improve SSIM.
+4.2 Downstream classification and source composition
+The mean clean-input AUROC was 0.8942 for the nine clean-trained architecture/seed fits. AUROC decreased across all tested conditions with noise reducing. The highest SSIM in all nine conditions was also related to the best mean AUROC in restored inputs. Restoration recovered the loss of AUROC under Gaussian noise and salt-and-pepper noise by 63.9–77.8% and 87.2–88.8%, respectively, but failed to recover the clean-input baseline.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). Sensitivity and precision at the validated threshold were found to be 0.7996 and 0.1000, respectively. An always-negative classifier would have 97.93% accuracy and have missed all melanoma cases, while a pooled test prevalence of 2.07%. When evaluating accuracy, it must also be understood within the context of sensitivity, precision, and prevalence.
+
+
+
+
+
+
+
+The mean AUROC gain was +0.0544 for all 54 matched comparisons of unmitigated noisy inputs at medium and high signal intensities; (range +0.0313 to +0.0862). Within 405 comparisons its mean difference to clean-trained models on restored inputs was −0.0032. Matched medium- and high-intensity restored inputs resulted in small positive mean differences in filter-specific mixtures. The mean AUROC difference for the 6 mixture distributions on clean inputs was −0.0066. Note: No paired classification test or complete difference interval was recorded; these are descriptive comparisons.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). The ordering is descriptive only and does not represent statistical superiority. Only 3 seeds were evaluated.
+4.4 Approximate Grad-CAM localization
+Clean-trained seed-42 models were employed for the Grad-CAM analysis, which utilized 100 held-out mask-annotated ISIC 2017 images. The mean IoU under high Gaussian corruption decreased from 0.4583 on clean inputs to 0.3042 on noisy inputs and rose to 0.3975 after Gaussian restoration. Similar gains for high speckle and salt-and-pepper corruption. Such results measure an approximate saliency-mask overlap, rather than causal or clinically faithful reasoning.
+
+
+
+
+
+PH2 consisted of 200 distinct photographs (80 common melanocytic nevi, 80 atypical melanocytic nevi, and 40 melanomas; prevalence 20%). Models were trained and evaluated with locked ISIC-derived thresholds with no PH2 training, no tuning of the filters, and no tuning of thresholds. Mean clean-input PH2 AUROC was 0.8450 (SD 0.0138) for nine clean-trained architecture/seed fits, vs. 0.8942 on pooled ISIC. However, PH2 AUPRC was 0.6221 (SD 0.0197) and cannot be directly compared with ISIC AUPRC due to varying positive class prevalence (20% versus 2.07%). PH2 AUROC was also lower by 0.0486 across 2385 matched model-condition pairs. No PH2 confidence intervals or formal paired tests were noted; results are directional.
+Based on the 45 restored filter-condition means, the relationship between SSIM and mean AUROC was positive (Pearson r = 0.848; Spearman ρ = 0.899). They are condition-level aggregates, not independent image- or patient-level observations, and association is not causal.
+
+
+
+
+
+
+
+
+In a low-Gaussian per-image case, NLM took 0.03651 s to process, while Gaussian filtered took 0.00014 s. Therefore, the advantage of restoration can entail a large throughput cost; runtimes are context-specific.
+5. DISCUSSION
+The choice of corrective measure should be tied to corruption mechanism and intensity. The results indicated that median filtering under impulse noise, NLM under low Gaussian and speckle noise, and Gaussian smoothing under higher Gaussian and speckle noise saved the images. These rankings address only the tested implementations and parameter setups. The DWT-CLAHE counterexample shows that restoration should be evaluated against the noisy baseline and not expected to improve all images.
+In all nine clean trained conditions, the highest-SSIM restoration also achieved the highest mean AUROC when compared to restored inputs, and no restoration achieved a clean-input baseline. Association of SSIM-AUROC is not causal aggregate. Lesion-mask SSIM and Grad-CAM further overlap emphasize the need for separating whole-image fidelity and lesion-region similarity from spatial activation as different endpoints that should not be combined into a single filter score.
+Moderately corrupt or severely corrupted inputs were best served by noisy-mixture training if they were not mitigated during inference. It essentially lost its benefit on restored inputs and had a small descriptive trade-off under clean-input conditions. Training and inference preprocessing should thus be viewed together. The threshold selected for the validation step affects both the precision and AUPRC, so that this threshold is merely an operating point rather than a clinical recommendation [26,27].
+The 200 images size is small in PH2 but it has different prevalence and uncertainty intervals, which requires a restricted instead of generalisation claim. The actual source imbalance, uneven operation grouping segments, synthetic corruption in the L*, uneven filter-tuning grid, narrow Grads-Cam subset, and absence of clinical assessment further confided the evidence. It is not intended to be used as a substitute for evaluation of clinical workflows or real acquisition artefacts for the study, but rather as a complement of existing research in dermoscopy denoising and de-artificing [6, 7, 25, 35].
+6. CONCLUSION, LIMITATIONS AND FUTURE WORK
+This study compared five restoration implementations with respect to three families of synthetic luminance-noise and correlated image fidelity with realistic classification of melanoma with approximate localization and processing cost. The signal was corrupted with low Gaussian and speckle, high Gaussian and speckle, and all levels of salt-and-pepper, and NLM was applied under all three conditions. Matched medium/high unmitigated-noise comparisons were enhanced by noisy-mixture training and partial recovery was achieved for classification loss. The evidence does not support a standalone filter or a clinical benefit, but rather condition-aware restoration and multi-endpoint evaluation.
+The interpretation is limited by the source composition and realised partition, by the synthetic L* corruption, by unequal tuning breadth, by the three training seeds, by the 100-image Grad-CAM subset, by the 200-image PH2 cohort and by an incomplete classification inference. Future efforts should test real artifacts with expert-reviewed pixel masks, expand paired uncertainty analysis, provide saliency sanity checks, explore calibration and decision utility, and test larger external cohorts.
+
+Humanised Version 4:
+
+Dermoscopic structures and automated analysis of the skin lesion can be confused by noise and acquisition artifacts. This study examines the five implementations of the restoration method in relation to reconstruction fidelity under controlled luminance corrupting noise and the classification into melanoma and non-melanoma and approximate localization. We include 44,706 retained images from the ISIC 2017, ISIC 2018 Task 3 and ISIC 2020 dataset, leaving out 435 exact duplicates from 45,141 candidate records. The images were letterboxed into 224 × 224 pixels and Gaussian, speckle and salt-and-pepper noise were added to the CIELAB L* channel at three levels. MSE, PSNR and SSIM were used to evaluate Gaussian Noise, Median Noise, Bilateral Filter, Non-Local Means (NLM) and one-level Haar DWT with BayesShrink and CLAHE. The “consolidated” model matrix has 3 CNN architectures, 7 training distributions, and 3 seeds (63 fits). NLM led under low Gaussian and speckle noise, Gaussian filter under medium and high Gaussian and speckle noise, and Median under all S&P noise. These results demonstrated a 63.9–77.8% recovery of AUROC loss for Gaussian corruption and 87.2–88.8% for salt-and-pepper corruption, which is still short of the clean-input benchmark. For all 54 matched medium- and high-intensity unmitigated-noise comparisons, the noisy-mixture training achieved higher AUROC gains (mean gain of AUROC 0.0544). For comparison, grad-CAM analysis was performed on a set of 100 mask-annotated ISIC 2017 images, and PH2 evaluated on 200 separate images with locked ISIC-derived thresholds. The findings inform condition-aware restoration and separate assessment of fidelity, classification, localization and runtime without claiming clinical benefit.
+
+
+
+
+
+
+
+
+
+Dermoscopy allows a magnified visual information about pigmented lesions including pigment networks, globules, streaks, vascular patterns, and lesion borders. These public collections have provided advances in lesion analysis and classification of melanoma [1–5]. But image quality and provenance are still essential: dermoscopic images can include random noise, uneven illumination, hair, dark corners, markings on the ruler, gel bubbles, and other artifacts of acquisition. This can make it difficult to access the structure of lesions, or lead to the creation of extraneous information that the discriminator could use [6–9]. Duplicated and related images can also impact the outcome, if the lineage is not taken into account [5].
+Denoising is not a harmless cleaning process. The Gaussian smoothing, median replacement, bilateral filtering, non-local patch averaging and wavelet thresholding are different methods that assume different structures and degrees of corruption in these images [11–15,32,37,38]. A filter may help smooth pixel variation and can also help dull the edges or fine texture of lesions. Reconstruction metrics do not, therefore, define whether the restored image is actually useful for classification. In this work, it is judged based on restoration fidelity together with CNN discrimination and limited Grad-CAM overlap rather than as a clinical metric [19,20,33].
+The goal is to identify the behaviour of selected five restorations for three synthetic luminance-noise families, three intensity levels, and investigate the correlation between restoration output and melanoma versus non-melanoma classification and approximate localization. The contribution is an empirical comparison of several conditions and the other indicators given three CNN architectures, seven training distributions and one separate PH2 evaluation. Not first comparison of denoising methods, not a new algorithm.
+
+2. RELATED WORK AND RESEARCH GAP
+A comparative denoising of dermoscopic images has already been explored. Göçeri included 23 methods in his evaluation under Gaussian and speckle corruption and showed that the performance of each method was noise and method dependent [25]. A number of other studies have shown the relation between restoration and classification, including in [6] where Pewton and Yap looked at the case of removing the artifacts present in the dark corners, and in [7] where Bansal and Sundaramurthy combined CNN classification with hair and artifact removal, and in [8] where Hammouda et al. used a learned U-Net pipeline for hair and artifact removal. The studies are related to significant yet distinct corruption mechanisms and implementations. Their numerical outcomes are not direct comparators because of the differences in datasets and differences in endpoint construction or noise settings.
+In recent years, the problem has also been extended beyond classical denoising. DermArtifactDB offers image-level labels for seven categories of artifacts, for public dermoscopic databases [9]; Gong et al. assess artifact-aware segmentation in the presence of given corruption schemes [35]. These resources cover structured acquisition artifacts and not the matched synthetic luminance perturbations studied here. More general, the measurement of medical-image quality may fail to capture clinically relevant changes [33] and the boundaries of image, lesion, and patient evaluation can affect classification of skin lesions [34]. Transparency in reporting of data, partitions, model development and external evaluation is a core part of CLAIM guidance [28,29].
+However, the research gap is not the fact that there are no papers on denoising in dermoscopy techniques. It is a need for an explicitly outlined comparison of specific, conventional filters across various noise families and intensities, restoration quality related to a downstream categorization, training-distribution behaviour and a relatively limited spatial endpoint. The present study is directed to that combination without losing the distinction between synthetic noise and real acquisition artifacts. The CNN-based evaluation is supported by broader research related to skin lesion classification [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets.3.1 Study design and datasets.
+This is a retrospective computational experiment with paired synthetic corruption: every eligible clean image is preprocessed and then, corrupted deterministically and restored from each filter, the restored image is compared with its corresponding clean one. The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. ISIC 2018 Task 3 belongs to HAM10000 lineage and is not considered as an independent HAM10000 task [3,4]. Separate external evaluation only applies to the PH2 qualification [21].
+
+
+
+
+
+
+
+The binary target is melanoma (positive) vs. non-melanoma (negative). ISIC 2018 Task 3 assigns the MEL category to positive and the rest of the 6 diagnoses to negative, but not all negative cases are benign as malignant or premalignant diagnoses are present. In a recent study, PH2 mapped melanoma to positive and atypical and common melanomas to negative [4, 21]. Throughout, the term non-melanoma is used.
+In total, 45,141 candidate records were provided by the three ISIC sources. Exact-Identity checks with SHA-256 eliminated 435 records and resulted in 44,706 remaining. Another 3,708 perceptual-hash candidate pairs were not automatically removed and connected instead for leakage-control grouping. The 10,093 grouping components include source-available patient or lesion metadata plus image-similarity links, rather than 10,093 confirmed independent patients.
+The allocation was set at 70:15:15, but the actual allocation was significantly different. Pooled split consisted of 34.15% training, 7.17% validation, and 58.68% internal test, of which 90.85% internal-test images came from ISIC 2020 data. The interpretation of pooled metrics is thus based on the source counts and source-stratified clean-input results. These recorded groupings do not constitute a consistent partition at the patient level.
+3.3 Preprocessing and synthetic noise
+Images were converted to RGB, then scaled down using aspect ratio preserving mode and padded reflectively to 224 × 224 pixels. Padding was not included in image-quality calculation because a valid-pixel mask was used. The images were converted to the CIELAB colourspace, and noise and restoration were added to L* with a* and b* preserved. To perform paired comparisons on matched noisy inputs, corruption seeds were extracted from image identity and condition identifiers.
+
+
+
+
+
+
+
+Gaussian noise is additive, speckle noise is signal-dependent, and salt-and-pepper noise replaces a specified percentage of pixels with minimum or maximum intensity. These controlled process cannot recreate all real dermoscopic artifacts, channel-correlated RGB noise, or illumination dependant on the devices.
+
+
+
+
+
+
+Only validation images were used to select the parameters, with up to 32 balanced cases, and thereby maximizing mean SSIM for the three severities in each noise family. One filter set per family of filters and noises was kept. DWT-CLAHE had 1 configuration candidate, while the other methods did not have the same number. DWT-CLAHE is not strictly a denoising filter but rather a combination of denoising and contrast enhancement.
+Within valid image regions, full-reference MSE, PSNR and SSIM were computed against paired clean references of L*. Lower MSE and higher PSNR/SSIM mean better similarity in the given synthetic-noise model. These are reconstruction measures, not a direct assessment of correct diagnosis. Lesion-region measures were available only for the subset of images that were provided with masks, which included all images in the ISIC 2017.
+How to train CNN network weighting and evaluate it 3.5 CNN training and evaluation
+To this end, ImageNet-pretrained EfficientNet-B0, DenseNet-121, and ResNet-50 were used for classification [16-18]. Trainings were assessed on seven training distributions, including clean, noisy_mixture and five filter-specific restored mixtures. These were all crossed with three seeds: 42, 123, and 2026, providing 63 records for model fit in the consolidated analysis. Weighted BCEWithLogitsLoss was used together with Adam; the backbone was frozen for three epochs, with 10⁻⁵ learning rate for the backbone and 10⁻⁴ learning rate for the head, ReduceLROnPlateau regularization, 32 effective batch size, and maximum 25 epochs with validation AUROC early stopping.
+AUROC, AUPRC, sensitivity, specificity, F1, balanced accuracy, MCC and brier score were used to assess models with clean, noisy and restored internal-test samples. Thresholds were established on ISIC validation data according to Youden's J for internal and PH2 testing. Grad-CAM was only applied to seed-42 models (which were trained with clean images) alongside three different architectures and 100 held-out mask-annotated images from the ISIC 2017 dataset [19,20]. The images in PH2 consisted of 200 images (80 common nevi, 80 atypical nevi, and 40 melanomas) but were not used for training or threshold tuning [21].
+SSIM was the primary inferential endpoint. The nine Friedman tests, 45 paired restored-versus-noisy Wilcoxon tests and 90 paired filter-versus-filter tests were recorded with Holm adjustment performed within comparison families and noise condition. Here, a total of 45 95% mean-SSIM intervals were computed from 2,000 group-cluster bootstrap replicates. These are group interval clusters/categories not individual patient intervals, since group definitions vary by source. Classification, Grad-CAM and PH2 contrasts are descriptive, unless otherwise specified by an interval.
+4. RESULTS
+4.2 Odour and ecological impact
+There were 544 melanoma-positive images in the internal-test cohort, representing 2.07% of the total. ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. Near duplicate candidate pairs, totaling 3,708, were grouped for the purpose of building a group but not deleted as duplicate documents.
+Corruption type and intensity determined the leading restoration method. Under low Gaussian and low speckle noise the highest SSIM value was obtained with NLM, Gaussian filtering under medium and high Gaussian and speckle noise and Median filtering under all salt-and-pepper noise. Every ISIC edition reported the same leading method in source-stratified IQM (individuals qualified by method) summaries.
+
+
+
+
+
+
+
+The median filtering also performed well under salt and pepper corruption, showing high SSIM (0.9294–0.9226). Higher intensities led to greater reductions, especially for the Gaussian condition and the speckle condition. Not all conditions improved in DWT-CLAHE, as its SSIM under low salt-pepper noise was 0.6715, lower than the noisy baseline of 0.6968. Nine out of nine Friedman tests were significant and 45 out of 45 restored-noise comparisons were detectable after within-condition Holm corrections. Not all restorations resulted in an improvement in SSIM.
+4.2 Downstream classification and source composition
+The mean clean-input AUROC was 0.8942 for the nine clean-trained architecture/seed fits. For each of the tested conditions, AUROC was decreased by noise. The highest SSIM in all nine conditions was also related to the best mean AUROC in restored inputs. Restoration recovered the loss of AUROC under Gaussian noise and salt-and-pepper noise by 63.9–77.8% and 87.2–88.8%, respectively, but failed to recover the clean-input baseline.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). The threshold value was chosen in a validation process with 0.7996 sensitivity and 0.1000 precision. Pooled test prevalence was only 2.07% with an always-negative classifier performance of 97.93%. When evaluating accuracy, it must also be understood within the context of sensitivity, precision, and prevalence.
+
+
+
+
+
+
+
+The mean AUROC gain was +0.0544 for all 54 matched comparisons of unmitigated noisy inputs at medium and high signal intensities; (range +0.0313 to +0.0862). The average difference between it and clean-trained models on restored inputs was −0.0032 in 405 comparisons. Matched medium- and high-intensity restored inputs resulted in small positive mean differences in filter-specific mixtures. The mean AUROC difference for the 6 mixture distributions on clean inputs was −0.0066. No paired classification tests or full difference intervals were recorded, these are just descriptive comparisons.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). The ordering is descriptive only and does not represent statistical superiority. Only 3 seeds were evaluated.
+4.4 Approximate Grad-CAM localization
+Clean-trained seed-42 models were employed for the Grad-CAM analysis, which utilized 100 held-out mask-annotated ISIC 2017 images. The mean IoU under high Gaussian corruption decreased from 0.4583 on clean inputs to 0.3042 on noisy inputs and rose to 0.3975 after Gaussian restoration. Similar gains were found for high speckle and salt-and-pepper corruption. These findings measure saliency-mask overlap—in an approximate rather than causal or clinically faithful manner.
+
+
+
+
+
+PH2 included 200 distinct images (20% prevalence): 80 common nevi, 80 atypical nevi and 40 melanomas. ISIC trained models were tested with "locked" ISIC thresholds with no training on PH2, no filter selection, and no tuning of the thresholds. Mean clean-input PH2 AUROC was 0.8450 (SD 0.0138) for nine clean-trained architecture/seed fits, vs. 0.8942 on pooled ISIC. However, PH2 AUPRC was 0.6221 (SD 0.0197) and cannot be directly compared with ISIC AUPRC due to varying positive class prevalence (20% versus 2.07%). PH2 had a lower mean AUROC of 0.0486 across 2,385 matched model-condition pairs. No PH2 confidence intervals or formal paired tests were noted; results are directional.
+The 45 restored filter-condition means correlated positively with SSIM and mean AUROC (Pearson r = 0.848; Spearman ρ = 0.899). These are condition-level aggregates, not independent image or patient level observations, and the association is not causal.
+
+
+
+
+
+
+
+
+The results show that NLM needed 0.03651 s while Gaussian filtering needed only 0.00014 s in a low-Gaussian per-image example. Therefore, the advantage of restoration can entail a large throughput cost; runtimes are context-specific.
+5. DISCUSSION
+The choice of filter should depend on the mechanical practice of corruption and the degree of corruption. The results indicated that median filtering under impulse noise, NLM under low Gaussian and speckle noise, and Gaussian smoothing under higher Gaussian and speckle noise saved the images. These rankings address only the tested implementations and parameter setups. The DWT-CLAHE counterexample shows that restoration should be evaluated against the noisy baseline and not expected to improve all images.
+None of the restorations reached the clean-input baseline, although the highest-SSIM restoration also yielded the highest mean AUROC across all of the nine clean-trained conditions among the restored inputs. This relationship between aggregate SSIM and AUROC is not based on causality considerations. Lesion-mask SSIM and Grad-CAM further overlap emphasize the need for separating whole-image fidelity and lesion-region similarity from spatial activation as different endpoints that should not be combined into a single filter score.
+When the input was moderately or severely corrupted, the noisy-mixture training benefited the most at inference without mitigating noisy inputs. It essentially lost its benefit on restored inputs and had a small descriptive trade-off under clean-input conditions. Training and inference preprocessing should thus be viewed together. The Youden threshold has been selected for validation, but is not a clinical recommendation, as its precision and AUPRC will vary based on the prevalence of the population. [26,27]
+The 200-image size of PH2, and the fact that it does not report the uncertainty interval coverage in cases where the coverage interval is absent, have to be taken into consideration when making generalisation statements for this product. The actual source imbalance, diversity in grouping of operations, synthetic L*-only corruption, uneven filter-tuning grid, limited subset of Grad-CAM, and lack of clinical testing further constrained the evidence. It is not intended to be used as a substitute for evaluation of clinical workflows or real acquisition artefacts for the study, but rather as a complement of existing research in dermoscopy denoising and de-artificing [6, 7, 25, 35].
+The study also had some limitations, and some future work is recommended.
+This study compared five restoration implementations with respect to three families of synthetic luminance-noise and correlated image fidelity with realistic classification of melanoma with approximate localization and processing cost. The first, NLM, was performed under low Gaussian and speckle corruption, the second, Gaussian filtering, under medium/high Gaussian and speckle corruption, and the third, Median filtering, under all salt-and-pepper levels. Matched medium/high unmitigated-noise comparisons were enhanced by noisy-mixture training and partial recovery was achieved for classification loss. The evidence does not support a standalone filter or a clinical benefit, but rather condition-aware restoration and multi-endpoint evaluation.
+The interpretation is limited by the source composition and realised partition, by the synthetic L* corruption, by unequal tuning breadth, by the three training seeds, by the 100-image Grad-CAM subset, by the 200-image PH2 cohort and by an incomplete classification inference. Future efforts should test real artifacts with expert-reviewed pixel masks, expand paired uncertainty analysis, provide saliency sanity checks, explore calibration and decision utility, and test larger external cohorts.
+
+Humanised Version 5:
+
+Dermoscopic structures may be masked by noise and acquisition artifacts, and can impact automated skin-lesion analysis. In this work, five implementations of restoration are compared with respect to corruption by luminance and back to reconstruction fidelity, melanoma versus non-melanoma classification and approximate localization. In the curated internal cohort, 435 exact duplicates from ISIC 2017, ISIC 2018 Task 3 and ISIC 2020 were removed from 45,141 candidate images to yield 44,706 retained images. The images were letterboxed to 224 × 224 pixels and Gaussian, speckle and salt-and-pepper noise was added to the CIELAB L* channel at three levels. The performance of the Gaussian, Median, Bilateral, Non-Local Means (NLM) and one level Haar DWT with BayesShrink and CLAHE filters were evaluated using MSE, PSNR and SSIM. There are 7 training distributions and three seeds (63 fits) in the consolidated model matrix. The certain filtering methods for the led image were NLM, Gaussian filter with medium and high Gaussian and speckle noise, and Median filter with all the salt and pepper noise. For the Gaussian and speckle corruption, 63.9–77.8% of AUROC loss was recovered, while for the salt-and-pepper corruption, 87.2–88.8% of AUROC loss was recovered, which were not yet up to the level of clean input. For all 54 matched medium and high intensity unmitigated-noise comparisons, noisy-mixture training resulted in an improvement (mean AUROC gain 0.0544). The 100 mask-annotated ISIC 2017 images were used for grad-CAM analysis, and PH2 was evaluated on 200 images with locked ISIC-derived thresholds. The results are supportive of condition-aware restoration and separate assessment of fidelity, classification, localization and runtime and do not show clinical benefit.
+
+
+
+
+
+
+
+
+
+Dermoscopy offers magnified visual data of the pigmented lesion, such as the pigment networks, globules, streaks, vascular patterns or the limits of the pigmented lesion. The advancement in lesion analysis and melanoma classification has been possible thanks to public ISIC collections [1–5]. But image quality and dataset provenance are still relevant: dermoscopic images may include any kind of random noise, uneven illumination, hair, dark corners, markings on the ruler, gel bubble and other image acquisition artefacts. These disturbances have the potential of masking lesion structures or adding information that the classifier can learn; that is, non-biological cues to the classifier [6-9]. Evaluation may also be affected by duplicate and related images that are not taken into account in the evaluation process [5].
+Denoising is NOT a neutral clean up operation. Different image structure and corruption assumptions are used in different Gaussian smoothing (GS), median replacement, bilateral filtering, non-local patch averaging and wavelet thresholding (WT) methods [11–15,32,37,38]. A filter can smooth out the variation of the pixels and decrease the edge or texture of fine lesions. Therefore, the use of reconstruction metrics is insufficient to determine whether the restored image is useful for classification. This is an evaluation of restoration fidelity in conjunction with CNN discrimination and restricted Grad-CAM overlap, rather than as a clinical endpoint [19,20,33].
+The goal is to investigate the behavior of the five considered implementations of restoration with three luminance-noise families and three intensities and the relationship between their output and the melanoma versus non-melanoma classification and approximate localization. The contribution is an empirical comparison, based on the condition, between three CNN architectures, seven training distributions and MSE, PSNR and SSIM and a separate PH2 assessment. It's not a first denoising comparison of "dermo-scopy" nor the launch of a new algorithm.
+
+2. Related Work and Research Gap
+The comparison of denoising of dermoscopic images has also been studied. Göçeri tested 23 methods both for the Gaussian and speckle corrupted images and found that the performance of each method was different depending on the noise condition [25]. There are other studies that associate restoration and classification tasks: Pewton and Yap investigated the removal of artifacts in the dark corners of the images and the activations of classifiers [6]; Bansal and Sundaramurthy combined hair and noise restoration with CNN classification [7]; Hammouda et al. applied a learned U-Net pipeline for both hair and artifact removal [8]. These studies are on important, but different, mechanisms and implementations of corruption. Their numerical results are not directly comparable since data sets, construction of the reference, noise settings and endpoints are different.
+More recent work expands the problem into a broader one than just denoising. DermArtifactDB offers image-level annotations of seven categories of artifacts in public dermoscopic repositories [9] and, Gong et al., analyze the performance of the artifact-aware segmentation under fixed corruption protocols [35]. These resources are for structured acquisition artifacts and not for the matched synthetic luminance perturbations employed in this study. At the broader level, the quality measures used in medical images may not capture clinically relevant changes [33] and the boundaries of the medical image, lesion and patient evaluation may be sensitive to the classification of the skin lesions [34]. Transparent reporting of data, data partitions, model development and external evaluation (28,29) is a theme of CLAIM guidance.
+Thus, the need for research is not the lack of studies on denoising of dermoscopy. It is a need for a well-defined comparison of specific conventional filters among various synthetic noise families and intensities, coupled with a relationship between the restoration quality and a downstream classification, training-distribution behavior and a limited spatial endpoint. The present study covers that combination but distinguishes between synthetic noise and real acquisition artifacts. The selected CNN based evaluation is given context by the broader research on skin-lesion classification [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets
+We conducted the following computational experiment in a retrospective manner, where every clean image to be corrupted carries a unique pair of preprocessed clean images, corrupted with a constant degree of corruption, then restored using each filter and compared with its paired clean image. The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. ISIC 2018 task 3 is not considered an independent HAM10000 cohort but is from the HAM10000 lineage [3,4]. PH2 is dedicated for external evaluation separately [21].
+
+
+
+
+
+
+
+The target is binary – melanoma (positive) versus non-melanoma (negative). ISIC 2018 Task 3 maps the MEL category to positive and the remaining six diagnoses to negative, but this negative class is not uniformly benign as it contains malignant and/or premalignant diagnoses. PH2 maps melanoma to positive, and common or atypical nevi to negative [4,21]. Non-melanoma is thus used from here onward.
+The three ISIC sources provided 45,141 candidate records. 435 records were removed, 44,706 remain, in the exact-identity check removed using SHA-256. Only 3,708 perceptual-hash candidate pairs were not automatically eliminated and were tied up into leakage-control groups. The 10,093 grouping components are not 10,093 confirmed independent patients, but rather represent source-available patient or lesion metadata and image-similarity links – they are 10,093 operational units to use a computer jargon.
+The target set was 70:15:15, but the actual allocation was not the same. The images in the pooled split consisted of 34.15% training images, 7.17% validation images and 58.68% internal-test images, with 90.85% of the images from ISIC 2020 being classified as internal-test images. In this case, a source count and source-stratified clean-input result are used to interpret pooled metrics. The grouping definitions recorded are not assumed to be a consistent partition of patients.
+The synthetic noise:Preprocessing:
+Images were converted to RGB, scaled to 224 × 224 with aspect-ratio preservation and padded with reflections. Padding was not included in image-quality calculations since a valid-pixel mask was provided. Images were converted to CIELAB space, noise and restoration was performed on L* values and a* and b* values were kept. The paired comparison of matched noisy inputs were performed with corruption seeds generated from image identity and condition identifiers.
+
+
+
+
+
+
+
+Gaussian noise is additive, speckle noise is signal dependent and salt-and-pepper noise replaces some percentage of pixels with the minimum or maximum intensity. These controlled processes do not reproduce all real dermoscopic artifacts, channel-correlated RGB noise or illumination of the device.
+
+
+
+
+
+
+Parameters were chosen exclusively from validation images with a maximum of 32 balanced images at each severity in each noise family to maximize the mean SSIM for the three severities for all noise families. One set of parameters was kept for each filter and noise family. The search breadth across the methods was not equal as there was only one candidate configuration of the DWT-CLAHE arm. DWT-CLAHE is not a denoising filter, but a combination of denoising and contrast-enhancement.
+MSE, PSNR and SSIM were computed using valid image area with paired clean L* reference image [11]. The lower MSE and the higher PSNR/SSIM values represent a higher level of similarity for the scenarios under consideration in the synthetic-noise model. These are "reconstruction" measures, not diagnostic "correctness" measures. Only the mask-annotated ISIC 2017 subset had lesion-region measures.
+3.5 CNN Training and Evaluation.3.5 CNN Training and Evaluation.
+The models were pretrained on ImageNet and were used for classification: EfficientNet-B0 [16], DenseNet-121 [17] and ResNet-50 [18]. Seven training distributions were tested: clean, noisy_mixture and five restored mixtures based on different filters. A total of 63 model-fit records were gathered in the consolidated analysis, from each being crossed with three seeds (42, 123, and 2026). The backbone was frozen for 3 epochs and the head for 25 epochs (with learning rates of 10⁻⁵ and 10⁻⁴, respectively), while the effective batch size was set to 32, and the early stopping was performed after 5 epochs based on validation AUROC and after 25 epochs based on ReduceLROnPlateau.
+Model performance was assessed with either clean, noisy or restored internal-test data with the AUROC, AUPRC, sensitivity, specificity, F1, balanced accuracy, MCC and Brier score. Validation data on ISIC has been used to select thresholds on Youden's J and will be used for internal and PH2 tests. Grad-CAM was limited to clean-trained seed-42 models, three architectures and 100 held-out mask-annotated ISIC 2017 images [19,20]. The images in PH2 comprised 200 images (80 common nevi, 80 atypical nevi and 40 melanomas), but were not used for training or threshold tuning [21].
+The main inferential endpoint was SSIM. Nine Friedman tests, 45 paired restored-versus-noisy Wilcoxon tests and 90 paired filter-versus-filter tests were recorded with Holm adjustment for each comparison family and noise condition. Two thousand group-cluster bootstrap replicates were used in the forty-five 95% mean-SSIM intervals. These are group-cluster intervals (not patient intervals) as group definitions vary by source. All classifications, Grad-CAM and PH2 contrasts are descriptive unless an interval is given.
+4. RESULTS
+Cohort and restoration performance 4.1
+The internal-test cohort consisted of 26,233 images, of which 544 were diagnosed as having melanoma (2.07%). ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. The identified candidate pairs were not deduplicated, but rather grouped as 3,708 near duplicate pairs.
+The primary restoration method was related to the severity and type of corruption. Under low Gaussian and low speckle noise, NLM outperformed the others, Gaussian and Median filtering did so under medium and high Gaussian and speckle noise. For each edition of the IQM, the same top method was mentioned in the source-stratified IQM summaries.
+
+
+
+
+
+
+
+Median filtering has an excellent SSIM in salt-pepper corrupted image (0.9294–0.9226). Greater reductions were observed when the intensity level was increased, for both the gaussian and speckle conditions. The results of DWT-CLAHE were not always superior: For low salt and pepper noise, it achieved SSIM of 0.6715, which is lower than the noisy baseline of 0.6968. All 9 filter differences were detected by all 9 Friedman tests, and all 45 restored-noisy comparisons were detectable after within-condition Holm correction. Not all restorations resulted in better SSIM, but only those that were statistically detectable.
+The sediment load derives from the upstream catchment, which is classified as 4.2 Downstream.
+The mean AUROC for the nine training sets of clean architecture/seed fits was 0.8942. The AUROC decreased in all tested conditions with a decrease in noise. The highest-SSIM restoration was also highest mean AUROC of all restored inputs in all nine conditions. When noise types were Gaussian noise, salt and pepper noise, the restoration process recovered the AUROC loss by 63.9–77.8% and 87.2–88.8% respectively and failed to restore the clean-input baseline.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). The sensitivity and precision at the threshold selected for validation were 0.7996 and 0.1000, respectively. The prevalence of these tests was only 2.07% when pooled; an always-negative classifier would have 97.93% accuracy without detecting any melanoma cases. The accuracy therefore needs to be read in conjunction with sensitivity, precision and prevalence.
+
+
+
+
+
+
+
+Noisy-mixture training resulted in gains of +0.0544 (range +0.0313 to +0.0862) for all 54 matched comparisons on medium and high intensity unmitigated noisy inputs. It yielded a mean difference of −0.0032 in 405 comparisons with clean-trained models. Modest positive mean differences were observed for filter-specific mixtures on matched medium and high intensity restored inputs. The median difference in AUROC was −0.0066 for the 6 mixture distributions for clean input. Data for paired classification test and comprehensive difference intervals are not recorded for these comparisons.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). This ordering is descriptive and does not imply any statistical superiority; it was only three seeds which were tested.
+4.4 Approximate Grad-CAM localization
+Model trained with clean images were used for Grad-CAM analysis, with 100 held-out images from ISIC 2017 marked for analysis with masks. The mean IoU went down from 0.4583 (clean inputs) to 0.3042 (noisy inputs), and rose to 0.3975 following Gaussian restoration. Similar gains were found with high speckle and salt and pepper distortion. These results do not measure causal or clinically faithful reasoning but a measure of approximate saliency-mask overlap.
+
+
+
+
+
+PH2 consisted of 200 different images (20% were prevalent, 20% were atypical, and 40% were melanomas). ISIC trained models were tested with locked ISIC derived thresholds, without PH2 training, without filter selection and without tuning of the thresholds. The mean clean input PH2 AUROC over nine clean trained architecture/seed fits was 0.8450 (SD 0.0138) while the mean AUROC on pooled ISIC was 0.8942 (SD 0.0067). The PH2 AUPRC was 0.6221 (SD 0.0197) but cannot be compared directly with ISIC AUPRC due to differences in prevalence for the positive class (20% compared with 2.07%). The difference between PH2 AUROC and the difference between models was statistically significant with a mean difference of -0.0486 across 2,385 matched model-condition pairs. No PH2 confidence intervals or formal paired tests were recorded and results are directional.
+The correlation between the SSIM and mean AUROC across 45 restored filter-condition means was positive (Pearson r = 0.848; Spearman ρ = 0.899). These are only condition-level aggregates and NOT independent image- or patient-level observations and the association is not causal.
+
+
+
+
+
+
+
+
+In a low Gaussian per image example, NLM takes 0.03651 s, whereas Gaussian filtering takes 0.00014 s. Therefore, a throughput cost for a restoration advantage can be significant; runtime values depend on this implementation and environment.
+5. DISCUSSION
+The decision on which filter to use should depend on the corruption mechanism and intensity. Median filtering removed impulse noise while NLM did so under low Gaussian and speckle noise and Gaussian smoothing under strong Gaussian and speckle noise. These rankings are for the tested implementations and parameter grids only. The DWT-CLAHE counterexample demonstrates that restoration is a process which should be compared to the noisy baseline, and not to be assumed as a process which improves every image.
+The highest-SSIM restoration also achieved the highest mean AUROC of all the restored inputs in all of the nine clean-trained cases, though none of the restorations achieved a clean-input level. Association of the aggregate SSIM–AUROC is not causal. Furthermore, the results of the lesion-mask SSIM and Grad-CAM overlap reveals that whole-image fidelity and similarity and spatial activation in the lesion-region are different endpoints, and should not be combined into one filter score.
+Noisy-mixture training worked best when there was no mitigation of moderately and highly corrupted inputs at inference. Its advantage was virtually lost with restored inputs and a small descriptive trade-off was observed with clean inputs. Thus, jointly training and inference preprocessing should be considered. The validation-selected Youden threshold point is an experimental threshold point, not a clinical reference threshold [26,27] because precision and AUPRC are dependent upon prevalence.
+PH2 is a separate external assessment that has 200 images and lacks the uncertainty intervals that allow for generalisation claims. The evidence was further constrained by the realised source imbalance, the grouping of the operations in a heterogeneous manner, corruption of L* only, unequal filter-tuning grids, limited Grad-CAM subset and absence of any clinical evaluation. It is a study that complements the previous dermoscopy denoising and artifact study [6-9, 25, 35] and should not be used to replace the evaluation of real acquisition artifacts or clinical workflows.
+The research was concluded, limitations were identified and suggestions for future work were made.
+This work was a comparison of 5 restoration implementations by three synthetic families of luminance-noise and a correlation between image fidelity and melanoma classification, approximate localization and processing cost. NLM led under the low Gaussian and speckle corruption, Gaussian filter under the medium/high Gaussian and speckle corruption, Median filter under all the salt and pepper noise levels. Classification loss was partially mitigated with restoration and matched medium/high unmitigated-noise comparisons were improved with noisy-mixture training. The evidence was for condition-aware restoration and multi-endpoint assessment rather than a universal filter and clinical benefit.
+Limitations: source composition and realised partition, source-specific grouping units, synthetic L* corruption, unequal tuning breadth, three training seeds, subset of 100 images for Grad-CAM, 200-image cohort PH2 and incomplete classification inference. Future work should include real artifacts with expert reviewed pixel masks, further exploration of the paired uncertainty analysis and sanity checks with saliency, testing of calibration and decision utility and larger external cohorts.
+
+Humanised Version 6:
+
+The dermoscopic structures can be obscured by noise and acquisition artifacts, which can also impact automated skin-lesion analysis. In this work, five implementations are compared in terms of their performance in the presence of controlled luminance corruption, and their relationship with reconstruction fidelity, melanoma/non-melanoma classification and approximate localization. The curation process also involved removing 435 exact duplicate images from 45,141 candidate images, leaving 44,706 retained images in the curated internal cohort from ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. Images were cropped to 224 × 224 pixels, and three levels of Gaussian noise, speckle noise and salt-and-pepper noise were added to the channel L* of CIELAB. MSE, PSNR and SSIM were used to evaluate Gaussian, Median, Bilateral Means, Non-Local Means (NLM) and the one-level Haar DWT with BayesShrink and CLAHE. The consolidated model matrix contains 3 CNN architectures, 7 training distributions and three seeds (63 fits). NLM was also the leader under low Gaussian noise, medium and high Gaussian and speckle noise, and all the salt-and-pepper noise levels with Median filtering. Under the Gaussian and speckle corruption, the restoration results were 63.9–77.8% of the AUROC loss and under the salt-and-pepper corruption, they were 87.2–88.8% of the AUROC loss, but still not the clean-input baseline. All 54 matched medium and high intensity unmitigated-noise comparisons achieved noisy-mixture training (mean AUROC gain 0.0544). Grad-CAM analysis was performed on 100 images of skin cancers annotated with the “mask” label, and PH2 was evaluated separately on 200 images with locked ISIC-derived thresholds. The results are clinically non-beneficial and there are no findings that support condition-aware restoration or separate assessment of fidelity, classification, localization and runtime.
+
+
+
+
+
+
+
+
+
+Dermaoscopy is a method that offers a magnified view of pigmented lesions, such as pigment networks, globules, streaks, vascular patterns and the borders of the lesion. Advances in lesion analysis and melanoma classification have been made thanks to public ISIC collections [1-5]. But image quality and dataset provenance are also critical: dermoscopic images could include random noise, uneven lighting, hair, dark corners, markings on the ruler, gel bubbles, and other acquisition artifacts. These disturbances can mask the structures of lesions or add non-biological features that may be used by a classifier [6–9]. However, duplicate and related images may also affect the evaluation if it is not taken into account [5].
+Denoising is not a 'neutral' cleaning process. Different assumptions are made about the structure and corruption of the image in Gaussian smoothing, median replacement, bilateral filtering, non-local patch averaging, and wavelet thresholding [11–15,32,37,38]. A filter may be used to decrease the variation between pixels, but it can also have the effect of smoothing out edges or fine lesion texture. Therefore, reconstruction metrics cannot conclude whether the reconstructed image is still useful for classification. This study assesses restoration fidelity in addition to CNN discrimination and limited Grad-CAM overlap, but not as clinical measures [19,20,33].
+The purpose is to explore the performance of five restoration implementations on three synthetic luminance-noise families and three intensities and the performance of the outputs with regard to the classification of melanoma versus non-melanoma and approximate localization. The contribution is an empirical comparison, performed using three CNN architectures, seven training distributions and a dedicated PH2 assessment, which is condition resolved. It's not the first denoising comparison of the dermoscope or the introduction of an algorithm.
+
+2. RELATED WORK AND RESEARCH GAP
+Denoising comparative dermoscopic images has previously been studied. Göçeri has tested 23 methods in both Gaussian and speckle corruption and found that the performance is dependent on the method and noise condition [25]. Other works relate with classification: Pewton and Yap dealt with dark corner artifact removal and classifier activation [6]; Bansal and Sundaramurthy combined CNN classification with hair and noise removal [7]; and Hammouda et al. employed a learned U-Net pipeline for hair and artifact removal [8]. These investigations focus on various corruption mechanisms and implementations, yet different. Numerical results are not direct comparators as datasets are different, construction of the reference is different, settings for noise are different, and endpoints are different.
+Recent studies also extend the problem to not just denoising. DermArtifactDB offers image level annotations for seven categories of artifacts in public dermoscopic repositories [9] and Gong et al. study artifact-aware segmentation in a fixed corruption protocol [35]. These resources cover structured acquisition artifacts, not the matched synthetic luminance perturbations used here. In general, medical-image quality measures might not accurately characterize clinically relevant changes [33] and the classification of skin lesions might be sensitive to image, lesion, and patient evaluation boundaries [34]. Transparent reporting of data, partitions, model development and external evaluation are highlighted in the CLAIM guidance [28,29].
+Therefore, the research gap is not the lack of denoising studies in the field of dermoscopy. It is the requirement for a well-defined comparison of particular conventional filters over a range of synthetic noise families and intensities, and a connection between restoration quality and downstream classification, training-distribution behavior, and a limited spatial endpoint. In the present study, that combination is treated, but the distinction between synthetic noise and real acquisition artifacts is maintained. To complement the selected CNN-based evaluation, broader skin-lesion classification studies give context to the work [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets
+In this retrospective computational experiment, each eligible clean image is preprocessed and then corrupted in a deterministic manner which is then restored by each filter and compared with the paired clean image. The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. Unlike other HAM10000 cohorts, ISIC 2018 Task 3 is derived from the HAM10000 lineage and is not considered a standalone cohort of HAM10000 [3,4]. External evaluation [21] should be used separately for PH2.
+
+
+
+
+
+
+
+The binary target is melanoma (positive) vs. non-melanoma (negative). The MEL category is mapped to positive, while the other six diagnoses are mapped to negative; the negative class is not uniformly benign due to the presence of malignant or premalignant diagnoses. In PH2, melanoma is mapped to positive and common or atypical nevi are mapped to negative [4,21]. Accordingly, the word “non-melanoma” is used throughout.
+The three ISIC sources contributed 45,141 candidate records. 435 records were removed by the exact-identity checks in SHA-256, resulting in 44,706 records remaining. Another 3,708 perceptual-hash candidate pairs were not automatically deleted, but were linked for leakage-control grouping. These 10,093 grouping components are not 10,093 patients that were all diagnosed, but rather they are 10,093 source available patient or lesion metadata and image-similarity linkages.
+The target was set at 70:15:15, but the achieved allocation was significantly different. The pooled split consisted of 34.15% training, 7.17% validation and 58.68% internal test, with ISIC 2020 providing 90.85% of the images in internal test. The pooled metrics are therefore discussed in terms of source counts and source-stratified clean-input results. The grouping definitions recorded are not considered a homogeneous partition at the patient level.
+Preprocessing and synthetic noise, 3.3.
+Images were converted to RGB, then resized to 224 × 224 with aspect ratio preserved and letter boxed, with reflection padding. Padding was not included in calculations of image quality because it was excluded with a valid-pixel mask. Images were converted to CIELAB, applied noise and restoration on L* and kept a* and b*. Corruption seeds were created by combining image identity and condition identifiers to perform paired comparisons of matched noisy inputs.
+
+
+
+
+
+
+
+Gaussian noise is additive noise, speckle noise is signal-dependent noise, and salt-and-pepper noise is when a controlled percentage of the pixels are replaced by the minimum or maximum intensity. These controlled processes do not recreate all real dermoscopic artifacts, channel-correlated RGB noise or device-dependent illumination.
+
+
+
+
+
+
+Only validation images were used for parameter selection, sampling up to 32 balanced images across the three severities for each noise family, and maximizing the mean SSIM for each severity in the noise family. A single parameter set was used for each filter and noise family. Not all methods were searched equally, however, since there was only one candidate configuration for the DWT-CLAHE arm. DWT-CLAHE is a hybrid denoising and contrast enhancement technique, rather than a denoising filter.
+Within the valid image regions, the full reference MSE, PSNR and SSIM were evaluated against paired clean L* references [11]. The closer the values of MSE and PSNR/SSIM are to zero, the more similar the images are to each other given the specified synthetic-noise model. These are not direct measures of diagnostic correctness, they are reconstruction measures. Only lesion-region measures were available for the mask-annotated ISIC 2017 subset.
+3.5 CNN training and evaluation
+Classification was based on the EfficientNet-B0, DenseNet-121 and ResNet-50 [16–18] pre-trained on ImageNet. Seven training distributions were studied: clean, noisy_mixture and five filter-specific restored mixtures. They were crossed with three seeds: 42, 123 and 2026, resulting in 63 model-fit records in the consolidated analysis. Weighted BCEWithLogitsLoss and Adam used; backbone trained for 3 epochs, head trained for 25 epochs, capped, learning rates 10⁻⁵ (backbone) and 10⁻⁴ (head); effective batch size of 32; early stopping after 5 epochs based on validation AUROC; backbone frozen for 3 epochs; learning rates 10⁻⁵ (backbone) and 10⁻⁴ (head).
+The models were tested on clean, noisy and restored internal-test data using AUROC, AUPRC, sensitivity, specificity, F1, balanced accuracy, MCC, and Brier score. Thresholds were determined on ISIC validation data with Youden's J and kept for internal and PH2 testing. Grad-CAM was only evaluated on clean-trained seed-42 models, three architectures, and 100 held-out mask-annotated ISIC 2017 images [19,20]. The images in PH2 included 200 images (80 common nevi, 80 atypical nevi and 40 melanomas) but were not used to train or tune thresholds [21].
+The primary inferential endpoint was SSIM. 9 Friedman tests, 45 paired restored-versus-noisy Wilcoxon and 90 paired filter-versus-filter tests were recorded, with Holm adjustment per comparison family per noise condition. A total of 2,000 group-cluster bootstrap replicates were used for 45 95% mean-SSIM intervals. These are group-cluster intervals, not patient-level intervals, and group definitions vary from source to source. Classification and Grad-CAM and PH2 contrasts are descriptive except if a specific interval is reported.
+4. RESULTS
+4.1 Cohort and restoration performance
+The internal-test cohort consisted of 26,233 images with 544 melanoma-positive cases (2.07%). ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. There were 3,708 near-duplicate candidate pairs, which were linked for the purpose of grouping, but not deleted as exact duplicates.
+Success of the restoration depended on the type and intensity of corruption. Under low Gaussian and low speckle noise, NLM showed the highest SSIM, while Gaussian filtering showed under medium and high Gaussian and speckle noise, Median filtering showed under all salt and pepper noise. The leading method was reported in source-stratified IQM summaries in all the ISIC editions.
+
+
+
+
+
+
+
+For salt and pepper corruption, the median filtering method still achieved high SSIM values (0.9294–0.9226). The larger reductions occurred at higher intensities in both gaussian and speckle conditions. However, not all cases were improved by DWT-CLAHE, as seen in the low salt-and-pepper noise case its SSIM was 0.6715, whereas the noisy baseline was 0.6968. All nine Friedman tests found filter differences, and all 45 restored-versus-noisy comparisons are detectable after within-condition Holm correction. Not all restorations were statistically detectable as improving SSIM.
+4.2 Downstream classification and source composition.4.2 Downstream classification and source composition.
+The mean AUROC for clean-input was 0.8942 across the nine clean-trained fits of architecture/seed. Noise was found to decrease AUROC in all tested conditions. For all nine conditions, the highest restoration also had the highest mean AUROC among restored inputs. Under Gaussian and speckle noise, restoration recovered 63.9–77.8% of the AUROC loss, and under salt-and-pepper noise, the AUROC loss was recovered between 87.2–88.8%. Restoration of the clean-input baseline was not recovered.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). Sensitivity and precision were 0.7996 and 0.1000, respectively, at the validation-selected threshold. An always-negative classifier would have a 97.93% accuracy rate, with no melanoma cases being detected and a pooled test prevalence of only 2.07%. Hence, the term accuracy should be understood in conjunction with sensitivity, precision and prevalence.
+
+
+
+
+
+
+
+All 54 matched comparisons on medium- and high-intensity unmitigated noisy inputs were improved with noisy-mixture training (mean AUROC gain +0.0544, range +0.0313 to +0.0862). The average difference between models trained on its restored inputs and clean trained models was −0.0032, averaged over 405 comparisons. Modest positive mean differences were found for filter-specific mixtures on matched medium and high-intensity restored inputs. For clean inputs, the six mixture distributions showed a mean difference in AUROC of −0.0066. No paired classification tests or full difference intervals were recorded in these comparisons.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). This is an order of description only because only three seeds have been evaluated, and does not represent a statistical superiority.
+4.4 Approximate Grad-CAM localization
+Clean-trained seed-42 models were used to analyze 100 held-out images of masks from ISIC 2017. In high Gaussian corruption, after Gaussian corruption mean IoU dropped from 0.4583 to 0.3042, and after Gaussian restoration it rose to 0.3975. Similar gains were seen for high speckle and salt-and-pepper corruption. These results measure approximate saliency-mask overlap, rather than causal or clinically faithful reasoning.
+
+
+
+
+
+PH2 consisted of 200 images (80 common nevi and 80 APD and 40 melanomas; prevalence 20%). No PH2 training, no filer selection and no threshold tuning were used to evaluate ISIC-trained models with locked ISIC-derived thresholds. The mean clean-input PH2 AUROC obtained from nine clean-trained architecture/seed fits was 0.8450 (SD 0.0138), higher than 0.8942 (SD 0.0163) on pooled ISIC. The PH2 AUPRC was 0.6221 (SD 0.0197), however this is not directly comparable with ISIC AUPRC due to different prevalence in the positive class (20% vs 2.07%). In 2,385 matched model-condition pairs, the mean difference in AUROC values between PH2 was -0.0486. No confidence intervals for PH2 or formal paired tests were noted; results are directional.
+The rank correlation SSIM and mean AUROC was positive and statistically significant (Pearson r = 0.848; Spearman ρ = 0.899) across 45 restored filter-condition means. These are condition-level aggregates and not independent image- or patient-level observations, and the association is not causal.
+
+
+
+
+
+
+
+
+For a low-Gaussian example per image, NLM took 0.03651 s, while Gaussian filtering took 0.00014 s. Consequently, the advantage of a restoration can come with a significant throughput cost; the runtime values depend on that particular implementation and setting.
+5. DISCUSSION
+The choice of a filter should depend on the corruption mechanism and level. The median filtering was effective in the presence of impulse noise, while the NLM was effective under low Gaussian noise and speckle noise, and Gaussian smoothing was performed under strong Gaussian noise and speckle noise. These rankings are only valid for the tested implementations and parameter grids. The DWT-CLAHE counterexample proves that restoration is not a universal improvement of all pictures but a comparison to the noisy baseline.
+The highest-SSIM restoration also exhibited the best mean AUROC across the nine clean-trained cases; none of the restorations achieved the AUROC performance of the clean case. The relationship between the aggregate SSIM-AUROC is not causal. In addition, lesion-mask SSIM and Grad-CAM also demonstrate that whole-image fidelity and lesion region similarity and spatial activation are distinct endpoints that cannot be combined into a single filter score.
+When moderately or severely corrupted inputs were not mitigated at inference, noisy-mixture training proved to be the most effective approach. It had little descriptive advantage on restored inputs but a small descriptive trade-off on clean inputs. Training and inference preprocessing should thus be taken together. The value of the Youden threshold is an experimental operating point and not a clinical recommendation because the prevalence influences precision and AUPRC [26,27].
+While PH2 is an external assessment, its 200-image size and the variability of uncertainty intervals make it hard to generalize its findings. The evidence was further constrained by the realised source imbalance, operational groupings that were heterogeneous, corruption with L*-only, and by different tuning grids for filters, a limited subset of Grad-CAM, and the absence of clinical evaluation. The study builds on previous research of denoising algorithms and artifacts in dermoscopy [6-9, 25, 35] and is not designed to replace the evaluation of real acquisition artifacts or clinical workflows.
+6. CONCLUSION, LIMITATIONS AND FUTURE WORK
+This study compared five restoration implementations, three families of synthetic luminance-noise, and related image fidelity with melanoma classification, approximate localization, processing cost. In the first case, NLM led under low Gaussian and speckle corruption, Gaussian filter under medium/high Gaussian and speckle corruption, and Median filter under all levels of salt and pepper corruption. Classification loss was partially recovered with restoration, and training with noisy mixtures enhanced the matched medium/high unmitigated-noise comparisons. The evidence does not support a universal filter or clinical benefit, it supports condition-aware restoration and multi-endpoint evaluation.
+Limitations include source composition and realised partition, source-specific grouping units, synthetic L* corruption, unequal tuning breadth, 100 images in Grad-CAM subset, 200 images in PH2 cohort, and incomplete classification-based inference. Future studies should assess real-life artifacts using expert validated pixel masks, extend paired uncertainty analysis, perform sanity checks on saliency, measure decision utility and calibration, and test with larger external datasets.
+
+Humanised Version 7:
+
+Dermoscopic structures may be masked by noise and acquisition artifacts that can impact automated skin-lesion analysis. In this study, the five restoration implementations are compared under controlled corruptions of luminance, and their correlations with reconstruction fidelity, melanoma vs. non-melanoma classification and approximate localization are explored. The curated internal cohort consists of 44,706 retained images from ISIC 2017, ISIC 2018 Task 3, and ISIC 2020, with 435 exact duplicates having been removed from 45,141 candidate images. The images were letterboxed to 224 × 224 pixels, and the CIELAB L* channel was corrupted with 3 levels of Gaussian, Speckle and Salt-and-pepper noise. MSE, PSNR and SSIM were used to evaluate Gaussian, Median, Bilateral Means, Non-Local Means (NLM) and one-level Haar DWT with BayesShrink and CLAHE. In the consolidated model matrix 3 CNN architectures, 7 training distributions and 3 seeds (63 fits) are recorded. NLM led under low Gaussian and speckle noise, Gaussian filtering under medium and high Gaussian and speckle noise, and Median filtering at all salt-and-pepper noise levels. The Gaussian and speckle corrupted loss are recovered at 63.9–77.8%, and the salt-and-pepper corrupted loss is recovered at 87.2–88.8% without being able to match the baseline on clean input. All 54 matched medium and high-intensity unmitigated-noise comparisons were improved by at least 0.0544 (mean AUROC gain 0.0544) with noisy-mixture training. Grad-CAM analysis was performed on 100 images annotated with masks from ISIC 2017, while PH2 was evaluated on 200 images with locked ISIC-derived thresholds. The results back the condition-aware restoration and the separation of fidelity, classification, localization, and runtime evaluations; they do not provide clinical benefit.
+
+
+
+
+
+
+
+
+
+The dermoscopy offers magnified information about pigmented lesions such as pigment network, globules, pigmented streaks, vascular pattern, and boundaries of the lesion. Advances in lesion analysis and melanoma classification have been achieved in public ISIC collections [1–5]. But image quality and dataset provenance still count: dermoscopic images can have random noise, uneven illumination, hair, dark corners, ruler markings, gel bubbles, etc., and other acquisition artifacts. Such disturbances can mask the lesion structure or provide non-biological cues that a classifier can use [6–9]. The same applies for duplicate and related images which may cause evaluation problems if lineage is not taken into account [5].
+Denoising is not a harmless removal process. Gaussian smoothing, median replacement, bilateral filtering, non-local patch averaging, and wavelet thresholding assume different image structure and corruption models [11–15, 32, 37, 38]. A filter can decrease pixel variation, and it can also dampen out edges or fine lesion texture. Therefore, reconstruction metrics are not enough to confirm whether the reconstructed image is useful for classification. In this work, restoration fidelity is assessed together with CNN discrimination and limited Grad-CAM overlap without using any of these as clinical metrics [19,20,33].
+The goal is to characterize the performance of five specified restoration implementations over three synthetic luminance-noise families and three intensities and to relate their performance to melanoma versus non-melanoma classification and approximate localization. The contribution makes an empirical comparison that is resolved by the condition and it is based on MSE, PSNR and SSIM and it also includes three CNN architectures, seven training distributions and a separate PH2 evaluation. It is not the first denoising denoising denoising denoising denoising denoising denoising denoising denoising denoising denoising denoising denoising denoising denoising comparison or a new algorithm.
+
+2. RELATED WORK AND RESEARCH GAP
+Denoising of dermoscopic images has been studied before. Göçeri tested 23 methods in the presence of both Gaussian and speckle corruption and reported that the performance of each method was dependent on the noise condition [25]. Other works have associated restoration with classification: Pewton and Yap have worked on dark corner artifact removal and classifier activation [6]; Bansal and Sundaramurthy combined hair removal with noise removal and CNN based classification [7]; Hammouda et al. removed both hair and artifacts and used a learned U-Net pipeline for classification [8]. These studies examine different corruption mechanisms and implementations but all follow a common theme of importance. Numerical results are not direct comparators as datasets and reference construction vary, as do noise settings and endpoints.
+Recent work also extends the problem beyond traditional denoising. DermArtifactDB offers image-level annotations of seven categories of artifacts in public dermoscopic repositories [9] and Gong et al. assess artifact-aware segmentation under fixed corruption protocols [35]. These resources focus on structured acquisition artifacts, not the matched synthetic luminance perturbations examined in this work. More generally, medical-image quality metrics may not capture clinically-relevant changes [33] and skin-lesion classification may be subject to image, lesion, and patient evaluation boundaries [34]. Transparent data reporting, partitions, and external model development and evaluation have been highlighted in CLAIM guidance [28,29].
+The research gap, therefore, is not the complete lack of dermoscopy denoising studies. It is a need for a clearly bounded comparison of specified conventional filters across multiple families of synthetic noise and across noise intensities with a link of restoration quality to downstream classification, training-distribution behavior and a limited spatial endpoint. The present study deals with that combination without losing the distinction between synthetic noise and real acquisition artifacts. Additional context for selected CNN-based evaluation is provided by broader skin-lesion classification research [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets
+This is a retrospective computational experiment where each eligible clean image is preprocessed, then corrupted deterministically, restored with each filter and compared with its corresponding clean image. The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. ISIC 2018 Task 3 is derived from the HAM10000 lineage and not considered as an independent HAM10000 cohort [3,4]. The external evaluation is reserved for PHP2 [21].
+
+
+
+
+
+
+
+The binary target is melanoma (positive) versus non-melanoma (negative). For the MEL category, ISIC 2018 Task 3 maps the category to positive and maps the remaining six diagnoses to negative. This negative class is not uniformly benign, as it also contains malignant or premalignant diagnoses. PH2 maps melanoma to positive and common or atypical nevi to negative [4,21]. For this reason the term non-melanoma is used throughout.
+The three ISIC sources contributed 45,141 candidate records. 435 records were deleted by exact-identity checks using SHA-256. An additional 3708 perceptual-hash candidate pairs have been left to be connected for leakage control grouping, but not deleted automatically. The recorded 10,093 grouping components are source-available patient or lesion metadata or image-similarity links, not a total of 10,093 confirmed independent patients.
+The target was set at 70:15:15, but the real allocation was different. The images in the pooled split consisted of 34.15% training, 7.17% validation and 58.68% internal test, with ISIC 2020 contributing 90.85% to the internal test set. Pooled metrics are then analyzed alongside source counts and source-stratified clean-input results. Recorded grouping definitions are not treated as a uniform partition at a patient level.
+3.3 Preprocessing and synthetic noise
+Images were processed to RGB, aspect ratio preserved, resized to 224x224 pixels with reflection padding. Padding was not included in image quality calculations because it was included in a valid-pixel mask. Images were transformed into CIELAB, noise was added to L*, and L* was restored, while a* and b* were kept. For paired comparisons on matched noisy inputs, corruption seeds were taken from image identity and condition identifiers.
+
+
+
+
+
+
+
+Gaussian noise is additive, speckle noise is signal dependent, and salt and pepper consists of replacing a controlled proportion of pixels with min or max values. Such controlled processes do not generate all dermoscopic artifacts, channel-correlated RGB noise or device-dependent illumination.
+
+
+
+
+
+
+Parameters were chosen based on the validation images, with samples of up to 32 balanced cases and maximising the mean SSIM across the three severities within each noise family. One set of parameters was kept for each filter and each noise family. The DWT-CLAHE arm contained only one configuration to be tested, so the search breadth was not the same for all methods. DWT-CLAHE is not a denoising filter but rather a combination of denoising and contrast-enhancing methods.
+Full-reference MSE [11] and PSNR and SSIM were computed in valid image areas against the corresponding clean L* references. Smaller values of MSE and higher values of PSNR/SSIM mean higher similarity under the assumed synthetic-noise model. These are reconstruction measures, not direct measures of diagnostic correctness. Lesion-region measures were available only for the mask-annotated ISIC 2017 subset.
+3.5 CNN training and evaluation
+Classification was performed using EfficientNet-B0, DenseNet-121 and ResNet-50 pretrained on ImageNet [16–18]. Seven training distributions were examined: clean, noisy_mixture, and five distributed filterspecific restored mixtures. The thirty-two were crossed with 3 seeds, 42, 123 and 2026, and 63 model-fit records were obtained in the consolidated analysis. Weighted BCEWithLogitsLoss and Adam were used; backbone frozen for 3 epochs, learning rate of 10⁻⁵; head learning rate of 10⁻⁴; effective batch size 32; 25 epochs maximum; ReduceLROnPlateau and early stopping based on validation AUROC after 5 epochs.
+The models were tested on clean, noisy and restored internal-test sets, with AUROC, AUPRC, sensitivity, specificity, F1, balanced accuracy, MCC, and Brier score. Youden's J was calculated on ISIC validation data and thresholds were chosen for use in internal and PH2 testing. Grad-CAM only worked on clean-trained seed-42 models, three architectures, and 100 held-out mask-annotated ISIC 2017 images [19,20]. There were 200 images (80 common nevi, 80 atypical nevi and 40 melanomas) in PH2, which was not used for training or threshold tuning [21].
+SSIM was the principal inferential endpoint. 9 Friedman tests, 45 paired restored-versus-noisy Wilcoxon tests, and 90 paired filter-versus-filter tests were recorded, each with Holm adjustment within the comparison family and noise condition. Twenty 95% mean-SSIM intervals were used with 2,000 group-cluster bootstrap replicates.Twenty 95% mean-SSIM intervals were used with 2,000 group-cluster bootstrap replicates. These are group-cluster intervals, not patient-level intervals, as group definitions vary by source. Classification, Grad-CAM and PH2 contrasts are descriptive, unless a specific interval is reported.
+4. RESULTS
+4.1 Cohort and restoration performance
+Internal-test cohort consisted of 26,233 images, of which 544 contained melanoma (2.07%). ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. The 3,708 near duplicate candidate pairs were identified for grouping, but not deleted as confirmed duplicates.
+The dominant restoration approach was determined by the type and severity of the corruption. The highest SSIM performance was obtained by NLM in both low Gaussian and low speckle noise; Gaussian filtering was outperformed in medium and high Gaussian noise and speckle noise; Median filtering performed best at all salt-and-pepper noise cases. Each ISIC edition reported the same leading method in the source-stratified IQM summaries.
+
+
+
+
+
+
+
+Median filtering maintained high SSIM under salt-and-pepper corruption (0.9294 to 0.9226). Under Gaussian and speckle conditions, the reductions were larger with increasing intensity. Not all conditions were improved by DWT-CLAHE; with low salt-and-pepper noise, its SSIM was 0.6715, which was less than the noisy baseline of 0.6968. All 9 Friedman tests showed filter differences; all 45 restored versus noisy comparisons were detectable after within-condition Holm correction. Not every restoration resulted in an improved SSIM.
+4.2 Downstream classification and source composition
+Mean clean-input AUROC, across the nine clean-trained architecture/seed fits, was 0.8942. In all tested conditions, AUROC was reduced by noise. In all nine conditions, the highest SSIM restoration yielded the highest mean AUROC of all the restored inputs. Under Gaussian and speckle noise, restoration recovered 63.9–77.8% of the AUROC loss, and 87.2–88.8% under salt-and-pepper noise; the clean-input baseline was not restored.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). Sensitivity was 0.7996 and precision was 0.1000 at the validation-selected threshold. The pooled test prevalence was 2.07% — a perfect always-negative classifier would be 97.93% accurate and never detect any melanoma cases. Sensitivity must, therefore, be understood in relation to accuracy, precision and prevalence.
+
+
+
+
+
+
+
+For medium and high intensity unmitigated noisy inputs, noisy-mixture training achieved a mean AUROC gain of +0.0544, with a range of +0.0313 to +0.0862, across all 54 matched comparisons. The mean difference from clean-trained models on restored inputs was −0.0032, across 405 comparisons. Small positive mean differences were observed for filter-specific mixtures with matched medium-intensity and high-intensity restored inputs. The six mixture distributions showed a mean AUROC difference of −0.0066 for clean inputs. These comparisons are descriptive, and no paired classification tests or comprehensive difference intervals were recorded.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). This ordering is descriptive rather than statistical, and only three seeds were tested.
+4.4 Approximate Grad-CAM localization
+The Grad-CAM analysis was performed on 100 held-out mask-annotated ISIC 2017 images and clean-trained seed-42 models. The mean IoU also dropped from 0.4583 on clean inputs to 0.3042 on noisy inputs, and improved to 0.3975 after Gaussian restoration under high Gaussian corruption. Similar rises were found for high speckle and salt-and-pepper corruption. These findings measure approximate saliency-mask overlap, not causal or clinically faithful reasoning.
+
+
+
+
+
+The prevalence for PH2 was 20%, with 200 unique images (80 common nevi, 80 atypical nevi, and 40 melanomas). Evaluated with ISIC-trained models, no PH2 training, no filter selection or tuning of thresholds. The mean clean-input PH2 AUROC on nine clean-trained architecture/seed fits was 0.8450 (SD 0.0138), while on pooled ISIC the corresponding mean AUROC was 0.8942 (SD 0.0057). The PH2 AUPRC was 0.6221 (SD 0.0197); it cannot be compared directly with the ISIC AUPRC due to differences in positive-class prevalence (20% versus 2.07%). In a total of 2,385 matched model-condition pairs, the mean reduction of PH2 AUROC was 0.0486. Results are directional; no PH2 confidence intervals or formal paired tests recorded.
+SSIM and mean AUROC were positively correlated within the 45 restored filter-condition means (Pearson r = 0.848, Spearman ρ = 0.899). These are condition-level aggregates, not independent image- or patient-level observations, and the association is not causal.
+
+
+
+
+
+
+
+
+In a low Gaussian per-image example, NLM needed 0.03651 s, while Gaussian filtering took only 0.00014 s. Hence, a restoration advantage may have a significant throughput cost; the runtime values depend on this implementation and environment.
+5. DISCUSSION
+The selection of filters should be based on the type and level of corruption. Under impulse noise or low Gaussian or speckle noise, median filter was performed, NLM was performed under Gaussian and speckle corruption.Median filtering was performed under impulse noise, NLM was performed under low Gaussian or speckle noise, and Gaussian smoothing was performed under strong Gaussian or speckle corruption. These rankings are specific to the tested implementations and parameter grids. The DWT-CLAHE counterexample shows that restoration should be compared to the noisy baseline and not presumed to improve all images.
+For the highest-SSIM restoration, the mean AUROC value across the nine clean-trained conditions was the largest within the set of restored inputs, though none of the restorations matched the clean-input baseline. The relationship between the SSIM and the AUROC is not causal. Further, lesion-mask SSIM and Grad-CAM overlap indicate that fidelity to the whole image, lesion-region similarity and spatial activation are distinct endpoints, so they should not be condensed into a single filter score.
+The moderately to severely corrupted inputs, if not mitigated at inference, yielded the greatest advantage from noisy-mixture training. Its advantage was reduced to a negligible level when restored inputs were applied, and small descriptive trade-offs were observed with clean inputs. Training and inference preprocessing should therefore be taken together. The validation selected Youden threshold is an empirical operating point and not a clinical recommendation; it depends on prevalence [26,27].
+PH2 is not an external assessment but has 200 images, and the uncertainty intervals are not the same for appearing and not appearing, so generalisation is limited. An equal number of bound evidence further enforced by the realised source imbalance, heterogeneous operational grouping, synthetic L*-only corruption, unequal filter-tuning grids, and limited clinical assessment by Grad-CAM sub-set. The study is complementary to previous dermoscopy denoising and artefact research works [6–9,25,35] and is not intended to replace evaluation on real acquisition artefacts or clinical workflows.
+6. CONCLUSION, LIMITATIONS AND FUTURE WORK
+This investigation aimed to compare five implementations of restoration for three synthetic luminance-noise families and to correlate image fidelity with approximation localization and processing cost in the diagnosis of melanoma. NLM led under low Gaussian and speckle corruption, Gaussian filtering under medium/high Gaussian and speckle corruption, and Median filtering under all salt-and-pepper levels. Classification loss was partially recovered using restoration, and matched medium/high unmitigated-noise comparisons were improved by noisy-mixture training. The evidence does not support universal filter or clinical benefit, but supports condition-aware restoration and multi-endpoint evaluation.
+Preservation of source composition and realised partition, source-specific grouping units, synthetic L* corruption, unequal tuning breadth, three training seeds, and the 100-image Grad-CAM subset, as well as the 200-image PH2 cohort and incomplete classification inference, limit interpretation. Future research should test real artifacts using expert derived pixel masks, extend paired uncertainty analysis, perform saliency sanity checks, and evaluate calibration and decision utility as well as larger external cohorts.
+
+Humanised Version 8:
+
+Dermoscopic structures may be masked by noise and acquisition artifacts that can impact automated skin-lesion analysis. In this work, five implementations are compared in terms of their performance in the presence of controlled luminance corruption, and their relationship with reconstruction fidelity, melanoma/non-melanoma classification and approximate localization. The curation process also involved removing 435 exact duplicate images from 45,141 candidate images, leaving 44,706 retained images in the curated internal cohort from ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. Images were cropped to 224 × 224 pixels, and three levels of Gaussian noise, speckle noise and salt-and-pepper noise were added to the channel L* of CIELAB. MSE, PSNR and SSIM were used to evaluate Gaussian, Median, Bilateral Means, Non-Local Means (NLM) and one-level Haar DWT with BayesShrink and CLAHE. The consolidated model matrix contains 3 CNN architectures, 7 training distributions and three seeds (63 fits). NLM led under low Gaussian and speckle noise, Gaussian filtering under medium and high Gaussian and speckle noise, and Median filtering at all salt-and-pepper noise levels. Under the Gaussian and speckle corruption, the restoration results were 63.9–77.8% of the AUROC loss and under the salt-and-pepper corruption, they were 87.2–88.8% of the AUROC loss, but still not the clean-input baseline. For all 54 matched medium and high intensity unmitigated-noise comparisons, noisy-mixture training resulted in an improvement (mean AUROC gain 0.0544). Grad-CAM analysis was performed on 100 images annotated with masks from ISIC 2017, while PH2 was evaluated on 200 images with locked ISIC-derived thresholds. The results are clinically non-beneficial and there are no findings that support condition-aware restoration or separate assessment of fidelity, classification, localization and runtime.
+
+
+
+
+
+
+
+
+
+Dermaoscopy is a method that offers a magnified view of pigmented lesions, such as pigment networks, globules, streaks, vascular patterns and the borders of the lesion. Advances in lesion analysis and melanoma classification have been made thanks to public ISIC collections [1-5]. But image quality and dataset provenance are also critical: dermoscopic images could include random noise, uneven lighting, hair, dark corners, markings on the ruler, gel bubbles, and other acquisition artifacts. Such disturbances can mask the lesion structure or provide non-biological cues that a classifier can use [6–9]. However, duplicate and related images may also affect the evaluation if it is not taken into account [5].
+Denoising is not a 'neutral' cleaning process. Gaussian smoothing, median replacement, bilateral filtering, non-local patch averaging, and wavelet thresholding assume different image structure and corruption models [11–15, 32, 37, 38]. A filter may be used to decrease the variation between pixels, but it can also have the effect of smoothing out edges or fine lesion texture. Therefore, reconstruction metrics are not enough to confirm whether the reconstructed image is useful for classification. This study assesses restoration fidelity in addition to CNN discrimination and limited Grad-CAM overlap, but not as clinical measures [19,20,33].
+The goal is to characterize the performance of five specified restoration implementations over three synthetic luminance-noise families and three intensities and to relate their performance to melanoma versus non-melanoma classification and approximate localization. The contribution is an empirical comparison, based on the condition, between three CNN architectures, seven training distributions and MSE, PSNR and SSIM and a separate PH2 assessment. It's not the first denoising comparison of the dermoscope or the introduction of an algorithm.
+
+2. Related Work and Research Gap
+Denoising of dermoscopic images has been studied before. Göçeri tested 23 methods in the presence of both Gaussian and speckle corruption and reported that the performance of each method was dependent on the noise condition [25]. Other works relate with classification: Pewton and Yap dealt with dark corner artifact removal and classifier activation [6]; Bansal and Sundaramurthy combined CNN classification with hair and noise removal [7]; and Hammouda et al. employed a learned U-Net pipeline for hair and artifact removal [8]. These studies are on important, but different, mechanisms and implementations of corruption. Their numerical results are not directly comparable since data sets, construction of the reference, noise settings and endpoints are different.
+Recent work also extends the problem beyond traditional denoising. DermArtifactDB offers image-level annotations of seven categories of artifacts in public dermoscopic repositories [9] and Gong et al. assess artifact-aware segmentation under fixed corruption protocols [35]. These resources cover structured acquisition artifacts, not the matched synthetic luminance perturbations used here. In general, medical-image quality measures might not accurately characterize clinically relevant changes [33] and the classification of skin lesions might be sensitive to image, lesion, and patient evaluation boundaries [34]. Transparent reporting of data, partitions, model development and external evaluation are highlighted in the CLAIM guidance [28,29].
+The research gap, therefore, is not the complete lack of dermoscopy denoising studies. It is the requirement for a well-defined comparison of particular conventional filters over a range of synthetic noise families and intensities, and a connection between restoration quality and downstream classification, training-distribution behavior, and a limited spatial endpoint. The present study deals with that combination without losing the distinction between synthetic noise and real acquisition artifacts. To complement the selected CNN-based evaluation, broader skin-lesion classification studies give context to the work [10,30,31].
+3. MATERIALS AND METHODS
+3.1 Study design and datasets
+This is a retrospective computational experiment where each eligible clean image is preprocessed, then corrupted deterministically, restored with each filter and compared with its corresponding clean image. The primary sources are ISIC 2017, ISIC 2018 Task 3 and ISIC 2020. ISIC 2018 Task 3 is derived from the HAM10000 lineage and not considered as an independent HAM10000 cohort [3,4]. External evaluation [21] should be used separately for PH2.
+
+
+
+
+
+
+
+The target is binary – melanoma (positive) versus non-melanoma (negative). For the MEL category, ISIC 2018 Task 3 maps the category to positive and maps the remaining six diagnoses to negative. This negative class is not uniformly benign, as it also contains malignant or premalignant diagnoses. In PH2, melanoma is mapped to positive and common or atypical nevi are mapped to negative [4,21]. Accordingly, the word “non-melanoma” is used throughout.
+The three ISIC sources provided 45,141 candidate records. 435 records were removed by the exact-identity checks in SHA-256, resulting in 44,706 records remaining. Another 3,708 perceptual-hash candidate pairs were not automatically deleted, but were linked for leakage-control grouping. The recorded 10,093 grouping components are source-available patient or lesion metadata or image-similarity links, not a total of 10,093 confirmed independent patients.
+The target was set at 70:15:15, but the real allocation was different. The pooled split consisted of 34.15% training, 7.17% validation and 58.68% internal test, with ISIC 2020 providing 90.85% of the images in internal test. Pooled metrics are then analyzed alongside source counts and source-stratified clean-input results. The grouping definitions recorded are not assumed to be a consistent partition of patients.
+Preprocessing and synthetic noise, 3.3.
+Images were converted to RGB, then resized to 224 × 224 with aspect ratio preserved and letter boxed, with reflection padding. Padding was not included in calculations of image quality because it was excluded with a valid-pixel mask. Images were converted to CIELAB, applied noise and restoration on L* and kept a* and b*. For paired comparisons on matched noisy inputs, corruption seeds were taken from image identity and condition identifiers.
+
+
+
+
+
+
+
+Gaussian noise is additive noise, speckle noise is signal-dependent noise, and salt-and-pepper noise is when a controlled percentage of the pixels are replaced by the minimum or maximum intensity. These controlled processes do not recreate all real dermoscopic artifacts, channel-correlated RGB noise or device-dependent illumination.
+
+
+
+
+
+
+Parameters were chosen based on the validation images, with samples of up to 32 balanced cases and maximising the mean SSIM across the three severities within each noise family. A single parameter set was used for each filter and noise family. The DWT-CLAHE arm contained only one configuration to be tested, so the search breadth was not the same for all methods. DWT-CLAHE is not a denoising filter but rather a combination of denoising and contrast-enhancing methods.
+Full-reference MSE [11] and PSNR and SSIM were computed in valid image areas against the corresponding clean L* references. Smaller values of MSE and higher values of PSNR/SSIM mean higher similarity under the assumed synthetic-noise model. These are not direct measures of diagnostic correctness, they are reconstruction measures. Only lesion-region measures were available for the mask-annotated ISIC 2017 subset.
+3.5 CNN Training and Evaluation.3.5 CNN Training and Evaluation.
+Classification was performed using EfficientNet-B0, DenseNet-121 and ResNet-50 pretrained on ImageNet [16–18]. Seven training distributions were studied: clean, noisy_mixture and five filter-specific restored mixtures. They were crossed with three seeds: 42, 123 and 2026, resulting in 63 model-fit records in the consolidated analysis. Weighted BCEWithLogitsLoss and Adam were used; backbone frozen for 3 epochs, learning rate of 10⁻⁵; head learning rate of 10⁻⁴; effective batch size 32; 25 epochs maximum; ReduceLROnPlateau and early stopping based on validation AUROC after 5 epochs.
+The models were tested on clean, noisy and restored internal-test data using AUROC, AUPRC, sensitivity, specificity, F1, balanced accuracy, MCC, and Brier score. Thresholds were determined on ISIC validation data with Youden's J and kept for internal and PH2 testing. Grad-CAM only worked on clean-trained seed-42 models, three architectures, and 100 held-out mask-annotated ISIC 2017 images [19,20]. The images in PH2 included 200 images (80 common nevi, 80 atypical nevi and 40 melanomas) but were not used to train or tune thresholds [21].
+The main inferential endpoint was SSIM. 9 Friedman tests, 45 paired restored-versus-noisy Wilcoxon and 90 paired filter-versus-filter tests were recorded, with Holm adjustment per comparison family per noise condition. A total of 2,000 group-cluster bootstrap replicates were used for 45 95% mean-SSIM intervals. These are group-cluster intervals, not patient-level intervals, and group definitions vary from source to source. Classification, Grad-CAM and PH2 contrasts are descriptive, unless a specific interval is reported.
+4. RESULTS
+Cohort and restoration performance 4.1
+Internal-test cohort consisted of 26,233 images, of which 544 contained melanoma (2.07%). ISIC 2020 accounted for most internal-test images; source-specific prevalence was 17.51% in ISIC 2017, 10.23% in ISIC 2018 Task 3 and 1.14% in ISIC 2020. There were 3,708 near-duplicate candidate pairs, which were linked for the purpose of grouping, but not deleted as exact duplicates.
+Success of the restoration depended on the type and intensity of corruption. Under low Gaussian and low speckle noise, NLM outperformed the others, Gaussian and Median filtering did so under medium and high Gaussian and speckle noise. Each ISIC edition reported the same leading method in the source-stratified IQM summaries.
+
+
+
+
+
+
+
+Median filtering maintained high SSIM under salt-and-pepper corruption (0.9294 to 0.9226). The larger reductions occurred at higher intensities in both gaussian and speckle conditions. Not all conditions were improved by DWT-CLAHE; with low salt-and-pepper noise, its SSIM was 0.6715, which was less than the noisy baseline of 0.6968. All 9 Friedman tests showed filter differences; all 45 restored versus noisy comparisons were detectable after within-condition Holm correction. Not every restoration resulted in an improved SSIM.
+The sediment load derives from the upstream catchment, which is classified as 4.2 Downstream.
+Mean clean-input AUROC, across the nine clean-trained architecture/seed fits, was 0.8942. In all tested conditions, AUROC was reduced by noise. For all nine conditions, the highest restoration also had the highest mean AUROC among restored inputs. Under Gaussian and speckle noise, restoration recovered 63.9–77.8% of the AUROC loss, and 87.2–88.8% under salt-and-pepper noise; the clean-input baseline was not restored.
+
+
+
+
+
+
+For clean-trained EfficientNet-B0 seed 42, AUROC was 0.8946 (95% group-cluster bootstrap CI 0.8811–0.9081) and AUPRC was 0.2886 (0.2721–0.3051). Sensitivity was 0.7996 and precision was 0.1000 at the validation-selected threshold. The pooled test prevalence was 2.07% — a perfect always-negative classifier would be 97.93% accurate and never detect any melanoma cases. Sensitivity must, therefore, be understood in relation to accuracy, precision and prevalence.
+
+
+
+
+
+
+
+For medium and high intensity unmitigated noisy inputs, noisy-mixture training achieved a mean AUROC gain of +0.0544, with a range of +0.0313 to +0.0862, across all 54 matched comparisons. The average difference between models trained on its restored inputs and clean trained models was −0.0032, averaged over 405 comparisons. Small positive mean differences were observed for filter-specific mixtures with matched medium-intensity and high-intensity restored inputs. For clean inputs, the six mixture distributions showed a mean difference in AUROC of −0.0066. These comparisons are descriptive, and no paired classification tests or comprehensive difference intervals were recorded.
+
+
+
+
+
+On clean inputs, DenseNet-121 had the highest mean AUROC (0.9030; across-seed SD 0.0013), followed by EfficientNet-B0 (0.8937; SD 0.0008) and ResNet-50 (0.8860; SD 0.0020). This ordering is descriptive rather than statistical, and only three seeds were tested.
+4.4 Approximate Grad-CAM localization
+Clean-trained seed-42 models were used to analyze 100 held-out images of masks from ISIC 2017. The mean IoU went down from 0.4583 (clean inputs) to 0.3042 (noisy inputs), and rose to 0.3975 following Gaussian restoration. Similar gains were seen for high speckle and salt-and-pepper corruption. These findings measure approximate saliency-mask overlap, not causal or clinically faithful reasoning.
+
+
+
+
+
+The prevalence for PH2 was 20%, with 200 unique images (80 common nevi, 80 atypical nevi, and 40 melanomas). No PH2 training, no filer selection and no threshold tuning were used to evaluate ISIC-trained models with locked ISIC-derived thresholds. The mean clean-input PH2 AUROC on nine clean-trained architecture/seed fits was 0.8450 (SD 0.0138), while on pooled ISIC the corresponding mean AUROC was 0.8942 (SD 0.0057). The PH2 AUPRC was 0.6221 (SD 0.0197), however this is not directly comparable with ISIC AUPRC due to different prevalence in the positive class (20% vs 2.07%). In 2,385 matched model-condition pairs, the mean difference in AUROC values between PH2 was -0.0486. Results are directional; no PH2 confidence intervals or formal paired tests recorded.
+SSIM and mean AUROC were positively correlated within the 45 restored filter-condition means (Pearson r = 0.848, Spearman ρ = 0.899). These are condition-level aggregates and not independent image- or patient-level observations, and the association is not causal.
+
+
+
+
+
+
+
+
+In a low Gaussian per-image example, NLM needed 0.03651 s, while Gaussian filtering took only 0.00014 s. Consequently, the advantage of a restoration can come with a significant throughput cost; the runtime values depend on that particular implementation and setting.
+5. DISCUSSION
+The choice of a filter should depend on the corruption mechanism and level. The median filtering was effective in the presence of impulse noise, while the NLM was effective under low Gaussian noise and speckle noise, and Gaussian smoothing was performed under strong Gaussian noise and speckle noise. These rankings are only valid for the tested implementations and parameter grids. The DWT-CLAHE counterexample shows that restoration should be compared to the noisy baseline and not presumed to improve all images.
+The highest-SSIM restoration also exhibited the best mean AUROC across the nine clean-trained cases; none of the restorations achieved the AUROC performance of the clean case. The relationship between the SSIM and the AUROC is not causal. Further, lesion-mask SSIM and Grad-CAM overlap indicate that fidelity to the whole image, lesion-region similarity and spatial activation are distinct endpoints, so they should not be condensed into a single filter score.
+When moderately or severely corrupted inputs were not mitigated at inference, noisy-mixture training proved to be the most effective approach. It had little descriptive advantage on restored inputs but a small descriptive trade-off on clean inputs. Training and inference preprocessing should thus be taken together. The validation selected Youden threshold is an empirical operating point and not a clinical recommendation; it depends on prevalence [26,27].
+While PH2 is an external assessment, its 200-image size and the variability of uncertainty intervals make it hard to generalize its findings. The evidence was further constrained by the realised source imbalance, operational groupings that were heterogeneous, corruption with L*-only, and by different tuning grids for filters, a limited subset of Grad-CAM, and the absence of clinical evaluation. The study builds on previous research of denoising algorithms and artifacts in dermoscopy [6-9, 25, 35] and is not designed to replace the evaluation of real acquisition artifacts or clinical workflows.
+The research was concluded, limitations were identified and suggestions for future work were made.
+This study compared five restoration implementations, three families of synthetic luminance-noise, and related image fidelity with melanoma classification, approximate localization, processing cost. In the first case, NLM led under low Gaussian and speckle corruption, Gaussian filter under medium/high Gaussian and speckle corruption, and Median filter under all levels of salt and pepper corruption. Classification loss was partially recovered using restoration, and matched medium/high unmitigated-noise comparisons were improved by noisy-mixture training. The evidence does not support universal filter or clinical benefit, but supports condition-aware restoration and multi-endpoint evaluation.
+Limitations include source composition and realised partition, source-specific grouping units, synthetic L* corruption, unequal tuning breadth, 100 images in Grad-CAM subset, 200 images in PH2 cohort, and incomplete classification-based inference. Future studies should assess real-life artifacts using expert validated pixel masks, extend paired uncertainty analysis, perform sanity checks on saliency, measure decision utility and calibration, and test with larger external datasets.
